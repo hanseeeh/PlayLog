@@ -4,7 +4,7 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const geistPixel = Geist_Pixel({ variable: "--font-geist-pixel", subsets: ["latin"] });
+const geistPixel = Geist_Pixel({ variable: "--font-geist-pixel", subsets: ["latin"], adjustFontFallback: false });
 
 const electrolize = Electrolize({ variable: "--font-electrolize", weight: "400", subsets: ["latin"] });
 
