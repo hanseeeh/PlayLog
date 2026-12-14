@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f6f4ef;
+  --color-card: #ffffff;
+  --color-ink: #151413;
+  --color-muted: #7a756c;
+  --color-line: #e3dfd6;
+  --color-cabinet: #15120f;
+  --color-plank: #3b332b;
+  --color-signal: #d2412f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-fraunces);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+.cabinet {
+  --shelf-h: 280px;
+}
+
+@media (max-width: 640px) {
+  .cabinet {
+    --shelf-h: 220px;
+  }
+}
+
+.spine-sheen {
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.24) 0%,
+    rgb(255 255 255 / 0.12) 12%,
+    rgb(255 255 255 / 0) 32%,
+    rgb(0 0 0 / 0) 72%,
+    rgb(0 0 0 / 0.2) 100%
+  );
+}
+
+.cover-sheen {
+  background: linear-gradient(
+    90deg,
+    rgb(0 0 0 / 0.22) 0%,
+    rgb(255 255 255 / 0.18) 2.5%,
+    rgb(0 0 0 / 0.08) 5%,
+    rgb(0 0 0 / 0) 9%
+  );
+}
+
+.shelf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
 }
