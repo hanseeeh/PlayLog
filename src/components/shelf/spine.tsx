@@ -1,10 +1,12 @@
 "use client";
 
 import { motion, useAnimate } from "motion/react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { STATUS_META } from "@/lib/shelf";
-import { buildSpine, platformCode, SPINE_FONTS } from "@/lib/spine";
+import { buildSpine, platformCap, platformCode, SPINE_FONTS } from "@/lib/spine";
+import { steamCover, steamLogo } from "@/lib/steam";
 import type { Entry } from "@/lib/types";
 
 export function Spine({ entry, index }: { entry: Entry; index: number }) {
@@ -89,52 +91,58 @@ export function Spine({ entry, index }: { entry: Entry; index: number }) {
           className="absolute inset-0 flex flex-col overflow-hidden rounded-[3px] transition-transform duration-200 ease-out group-hover:-translate-y-3 group-focus-visible:-translate-y-3 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.12),0_1px_0_rgb(255_255_255/0.06)] group-focus-visible:ring-2 group-focus-visible:ring-signal group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-cabinet"
           style={{ background: style.base, color: style.ink }}
         >
-          {style.layout === "split" ? (
-            <span
-              className="flex h-[24%] shrink-0 items-start justify-center pt-2.5 font-mono text-[9px] tracking-wider"
-              style={{ background: style.shade, color: style.shadeInk }}
-            >
-              {year}
-            </span>
+          {game.steamAppId ? (
+            <CaseFace appId={game.steamAppId} year={year} platform={entry.platform} />
           ) : (
-            <span className="flex h-[34px] shrink-0 flex-col items-center justify-start gap-1.5 pt-2.5 font-mono text-[9px] tracking-wider opacity-80">
-              {year}
-              {style.layout === "stripes" && (
-                <span className="flex w-full flex-col gap-[3px]">
-                  {[0, 1, 2].map((i) => (
-                    <span key={i} className="block h-[3px] w-full" style={{ background: style.accent }} />
-                  ))}
+            <>
+              {style.layout === "split" ? (
+                <span
+                  className="flex h-[24%] shrink-0 items-start justify-center pt-2.5 font-mono text-[9px] tracking-wider"
+                  style={{ background: style.shade, color: style.shadeInk }}
+                >
+                  {year}
+                </span>
+              ) : (
+                <span className="flex h-[34px] shrink-0 flex-col items-center justify-start gap-1.5 pt-2.5 font-mono text-[9px] tracking-wider opacity-80">
+                  {year}
+                  {style.layout === "stripes" && (
+                    <span className="flex w-full flex-col gap-[3px]">
+                      {[0, 1, 2].map((i) => (
+                        <span key={i} className="block h-[3px] w-full" style={{ background: style.accent }} />
+                      ))}
+                    </span>
+                  )}
                 </span>
               )}
-            </span>
-          )}
 
-          <span className="flex min-h-0 flex-1 items-center justify-center px-[3px] py-2.5">
-            {style.layout === "label" ? (
-              <span
-                className="flex max-h-full items-center justify-center rounded-[2px] px-[3px] py-2.5"
-                style={{ background: style.label, color: style.labelInk }}
-              >
-                {titleNode}
+              <span className="flex min-h-0 flex-1 items-center justify-center px-[3px] py-2.5">
+                {style.layout === "label" ? (
+                  <span
+                    className="flex max-h-full items-center justify-center rounded-[2px] px-[3px] py-2.5"
+                    style={{ background: style.label, color: style.labelInk }}
+                  >
+                    {titleNode}
+                  </span>
+                ) : (
+                  titleNode
+                )}
               </span>
-            ) : (
-              titleNode
-            )}
-          </span>
 
-          {style.layout === "band" ? (
-            <span
-              className="flex h-[22%] shrink-0 items-end justify-center pb-2.5 font-mono text-[8.5px] font-semibold tracking-wider"
-              style={{ background: style.accent, color: style.accentInk }}
-            >
-              {platformCode(entry.platform)}
-            </span>
-          ) : (
-            <span className="flex h-[30px] shrink-0 items-start justify-center">
-              <span className="rounded-[2px] border border-current/50 px-[3px] py-px font-mono text-[8.5px] font-semibold tracking-wider opacity-85">
-                {platformCode(entry.platform)}
-              </span>
-            </span>
+              {style.layout === "band" ? (
+                <span
+                  className="flex h-[22%] shrink-0 items-end justify-center pb-2.5 font-mono text-[8.5px] font-semibold tracking-wider"
+                  style={{ background: style.accent, color: style.accentInk }}
+                >
+                  {platformCode(entry.platform)}
+                </span>
+              ) : (
+                <span className="flex h-[30px] shrink-0 items-start justify-center">
+                  <span className="rounded-[2px] border border-current/50 px-[3px] py-px font-mono text-[8.5px] font-semibold tracking-wider opacity-85">
+                    {platformCode(entry.platform)}
+                  </span>
+                </span>
+              )}
+            </>
           )}
 
           <span className="spine-sheen pointer-events-none absolute inset-0" />
@@ -149,5 +157,36 @@ export function Spine({ entry, index }: { entry: Entry; index: number }) {
         </span>
       </button>
     </motion.div>
+  );
+}
+
+function CaseFace({ appId, year, platform }: { appId: number; year: string; platform: Entry["platform"] }) {
+  const cap = platformCap(platform);
+
+  return (
+    <>
+      <Image src={steamCover(appId)} alt="" fill sizes="96px" className="scale-150 object-cover opacity-80 blur-[5px] saturate-150" />
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.35),rgb(0_0_0/0.2)_40%,rgb(0_0_0/0.25)_70%,rgb(0_0_0/0.6))]" />
+      <span
+        className="relative flex h-[11%] min-h-[22px] shrink-0 items-center justify-center font-mono text-[8.5px] font-bold tracking-wider"
+        style={{ background: cap.background, color: cap.ink }}
+      >
+        {cap.label}
+      </span>
+      <span className="relative flex min-h-0 flex-1 items-center justify-center [container-type:size]">
+        <Image
+          src={steamLogo(appId)}
+          alt=""
+          width={640}
+          height={360}
+          sizes="320px"
+          className="max-w-none shrink-0 rotate-90 object-contain drop-shadow-[0_1px_3px_rgb(0_0_0/0.75)]"
+          style={{ width: "90cqh", height: "80cqw" }}
+        />
+      </span>
+      <span className="relative flex h-[26px] shrink-0 items-center justify-center font-mono text-[8.5px] tracking-wider text-white/85">
+        {year}
+      </span>
+    </>
   );
 }

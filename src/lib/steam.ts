@@ -4,6 +4,10 @@ export function steamCover(appId: number) {
   return `${STEAM_CDN}/${appId}/library_600x900.jpg`;
 }
 
+export function steamLogo(appId: number) {
+  return `${STEAM_CDN}/${appId}/logo.png`;
+}
+
 export function steamHeader(appId: number) {
   return `${STEAM_CDN}/${appId}/header.jpg`;
 }

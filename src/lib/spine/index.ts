@@ -52,6 +52,18 @@ const PLATFORM_CODES: Record<Platform, string> = {
   Xbox: "XBX",
 };
 
+const PLATFORM_CAPS: Record<Platform, { background: string; ink: string; label: string }> = {
+  PC: { background: "#1b2838", ink: "#c7d5e0", label: "PC" },
+  PS5: { background: "#f4f4f4", ink: "#0b0b0b", label: "PS5" },
+  PS4: { background: "#003791", ink: "#ffffff", label: "PS4" },
+  Switch: { background: "#e60012", ink: "#ffffff", label: "NSW" },
+  Xbox: { background: "#107c10", ink: "#ffffff", label: "XBOX" },
+};
+
+export function platformCap(platform: Platform | null) {
+  return platform ? PLATFORM_CAPS[platform] : { background: "#1f1d1b", ink: "#8a857d", label: "—" };
+}
+
 export function platformCode(platform: Platform | null) {
   return platform ? PLATFORM_CODES[platform] : "—";
 }
