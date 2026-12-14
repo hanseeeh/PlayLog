@@ -77,21 +77,49 @@ body {
   writing-mode: vertical-rl;
 }
 
-.daisy {
-  background: linear-gradient(140deg, #6c45bf 0%, #5b36a6 50%, #46288a 100%);
+.no-scrollbar {
+  scrollbar-width: none;
 }
 
-.shelf-edge {
-  background: linear-gradient(180deg, #7d58d1 0%, #5b36a6 40%, #3a2175 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(0 240 255 / 0.7),
-    0 0 26px -6px rgb(0 240 255 / 0.45),
-    0 18px 30px -12px rgb(0 0 0 / 0.7);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.glow-cyan {
-  box-shadow:
-    0 0 0 1px rgb(0 240 255 / 0.4),
-    0 0 26px -4px rgb(0 240 255 / 0.65);
+.range {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
 }
 
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgb(233 232 255 / 0.25);
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  background: rgb(233 232 255 / 0.25);
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  background: var(--color-cyan);
+  border-radius: 2px;
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: var(--color-cyan);
+  border-radius: 2px;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 4px;
+}

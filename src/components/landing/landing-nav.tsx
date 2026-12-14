@@ -8,29 +8,27 @@ const LINKS = [
 
 export function LandingNav() {
   return (
-    <header className="relative z-20">
-      <nav className="mx-auto flex h-20 max-w-[1280px] items-center justify-between px-5 md:px-10" aria-label="Main">
-        <Link href="/" className="flex shrink-0 items-center gap-2 text-mist">
-          <span className="flex h-7 items-end gap-[2px]" aria-hidden="true">
-            <span className="h-5 w-[5px] bg-daisy-light" />
-            <span className="h-7 w-[6px] bg-mist" />
-            <span className="h-6 w-[4px] origin-bottom-left rotate-12 bg-cyan" />
-          </span>
-          <span className="font-pixel text-[19px] tracking-tight md:text-[22px]">playlog</span>
+    <header>
+      <nav
+        className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:h-20 md:px-10"
+        aria-label="Main"
+      >
+        <Link href="/" className="shrink-0 font-pixel text-[22px] tracking-[-0.02em] text-mist">
+          playlog
         </Link>
-        <div className="flex items-center gap-3.5 md:gap-9">
+        <div className="flex items-center gap-4 text-[14px] md:gap-8 md:text-[15px]">
           {LINKS.map((link) => (
             <Link
               key={link.label}
               href={link.href}
-              className={`whitespace-nowrap font-pixel text-[13px] text-mist/75 md:text-[15px] transition-colors hover:text-cyan ${link.desktopOnly ? "hidden md:inline" : ""}`}
+              className={`whitespace-nowrap text-mist/70 transition-colors hover:text-mist ${link.desktopOnly ? "hidden md:inline" : ""}`}
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/login"
-            className="whitespace-nowrap rounded-[4px] bg-cyan px-3.5 py-1.5 font-pixel text-[13px] md:px-5 md:py-2 md:text-[15px] text-void transition-transform hover:-translate-y-0.5 glow-cyan"
+            className="whitespace-nowrap rounded-[3px] border border-mist/30 px-3.5 py-1.5 text-mist transition-colors hover:border-cyan hover:text-cyan"
           >
             Login
           </Link>

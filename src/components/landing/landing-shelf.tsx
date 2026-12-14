@@ -32,16 +32,3 @@ export function ShelfSpine({ entry, lean = false }: { entry: Entry; lean?: boole
     </div>
   );
 }
-
-export function LandingShelf({ entries, height }: { entries: Entry[]; height: string }) {
-  return (
-    <div style={{ ["--shelf-h" as string]: height }}>
-      <div className="flex items-end justify-center gap-[3px] overflow-hidden px-4">
-        {entries.map((entry, index) => (
-          <ShelfSpine key={entry.id} entry={entry} lean={index === 5 || index === entries.length - 1} />
-        ))}
-      </div>
-      <div className="shelf-edge h-4 rounded-[2px]" />
-    </div>
-  );
-}
