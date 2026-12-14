@@ -17,7 +17,7 @@ export default function HomePage() {
           className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:h-20 md:px-10"
           aria-label="Main"
         >
-          <Link href="/" className="wordmark shrink-0 text-[20px] tracking-[-0.02em]">
+          <Link href="/" className="wordmark shrink-0 text-[20px] uppercase tracking-[-0.03em]">
             playlog
           </Link>
           <div className="flex items-center gap-4 text-[14px] font-semibold md:gap-8 md:text-[15px]">
