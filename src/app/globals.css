@@ -9,14 +9,19 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist);
+  --font-sans: var(--font-archivo);
   --font-mono: var(--font-geist-mono);
-  --font-pixel: var(--font-geist-pixel);
-  --font-body: var(--font-electrolize);
 }
 
 body {
   background: var(--color-void);
   color: var(--color-mist);
-  font-family: var(--font-electrolize), system-ui, sans-serif;
+  font-family: var(--font-archivo), Arial, sans-serif;
+}
+
+.wordmark {
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
 }

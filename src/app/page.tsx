@@ -33,22 +33,22 @@ export default function HomePage() {
           className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:h-20 md:px-10"
           aria-label="Main"
         >
-          <Link href="/" className="shrink-0 font-pixel text-[22px] tracking-[-0.02em]">
+          <Link href="/" className="wordmark shrink-0 text-[20px] tracking-[-0.02em]">
             playlog
           </Link>
-          <div className="flex items-center gap-4 text-[14px] md:gap-8 md:text-[15px]">
+          <div className="flex items-center gap-4 text-[14px] font-semibold md:gap-8 md:text-[15px]">
             {LINKS.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`whitespace-nowrap text-mist/70 transition-colors hover:text-mist ${link.desktopOnly ? "hidden md:inline" : ""}`}
+                className={`whitespace-nowrap text-mist/75 transition-colors hover:text-mist ${link.desktopOnly ? "hidden md:inline" : ""}`}
               >
                 {link.label}
               </Link>
             ))}
             <Link
               href="/login"
-              className="whitespace-nowrap rounded-[3px] border border-mist/30 px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-cyan hover:text-cyan"
+              className="whitespace-nowrap rounded-full bg-mist px-4 py-2 text-void transition-colors hover:bg-cyan"
             >
               Login
             </Link>
@@ -56,26 +56,25 @@ export default function HomePage() {
         </nav>
       </header>
 
-      <section className="pointer-events-none mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-center px-5 pb-20 md:px-10">
-        <h1 className="max-w-[12ch] font-pixel text-[clamp(2.75rem,7.4vw,6.75rem)] leading-[0.92] tracking-[-0.03em]">
-          Every game you&apos;ve played, on one shelf.
+      <section className="pointer-events-none flex flex-1 flex-col items-center justify-center px-4 pb-16 text-center">
+        <h1 className="wordmark w-full text-[clamp(3rem,14.2vw,13.5rem)] uppercase leading-[0.8] tracking-[-0.045em]">
+          PlayLog
         </h1>
-        <p className="mt-7 max-w-[42ch] text-[17px] leading-[1.6] text-mist/75">
-          Log what you play and PlayLog stands each game up as a spine. Taller when you loved it, thicker the longer it
-          kept you.
+        <p className="mt-8 max-w-[40ch] text-balance text-[18px] leading-[1.5] text-mist/80 md:mt-10 md:text-[21px]">
+          Every game you&apos;ve played, standing on one shelf.
         </p>
-        <div className="pointer-events-auto mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link
-            href="/login"
-            className="rounded-[3px] bg-cyan px-5 py-3 font-pixel text-[16px] text-void transition-colors hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
-          >
-            Start your shelf
-          </Link>
+        <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="#about"
-            className="text-[15px] underline decoration-mist/40 underline-offset-[6px] transition-colors hover:decoration-cyan"
+            className="rounded-full border-2 border-mist/80 px-6 py-3 text-[15px] font-semibold transition-colors hover:border-cyan hover:text-cyan"
           >
             See how it works
+          </Link>
+          <Link
+            href="/login"
+            className="rounded-full border-2 border-cyan bg-cyan px-6 py-3 text-[15px] font-semibold text-void transition-colors hover:border-mist hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan"
+          >
+            Start your shelf
           </Link>
         </div>
       </section>
