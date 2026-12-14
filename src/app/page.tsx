@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GlowCursor from "@/components/backgrounds/glow-cursor";
 import Particles from "@/components/backgrounds/particles";
 
 const LINKS = [
@@ -22,6 +23,9 @@ export default function HomePage() {
           twinkle={0.4}
           hoverEffect="repel"
         />
+      </div>
+      <div className="pointer-events-none absolute inset-0 -z-10">
+        <GlowCursor color="#00f0ff" secondaryColor="#00f0ff" intensity={1.4} trailWidth={2.5} linger={1.2} />
       </div>
 
       <header>
