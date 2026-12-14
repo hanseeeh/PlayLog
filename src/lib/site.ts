@@ -1,0 +1,25 @@
+export const REPO_URL = "https://github.com/hanseeeh/PlayLog";
+export const ISSUES_URL = `${REPO_URL}/issues/new`;
+export const CREATOR_URL = "https://github.com/hanseeeh";
+
+export const SECTIONS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Features", href: "#features" },
+  { label: "Support", href: "#support" },
+];
+
+export const NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Features", href: "#features" },
+  { label: "Support Us", href: "#support" },
+  { label: "Login", href: "/login" },
+];
+
+export const BUTTON = {
+  primary:
+    "gradient-3 rounded-full border-2 border-transparent px-7 py-3 text-[15px] font-semibold text-mist shadow-[0_12px_30px_-12px_rgb(0_51_255/0.8)] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lilac",
+  outline:
+    "rounded-full border-2 border-mist/80 px-7 py-3 text-[15px] font-semibold transition-colors hover:border-lilac hover:text-lilac",
+};

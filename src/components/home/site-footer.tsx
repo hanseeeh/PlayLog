@@ -2,16 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FooterShelf } from "@/components/home/previews";
-
-const REPO_URL = "https://github.com/hanseeeh/PlayLog";
-
-const LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "Support Us", href: "#support" },
-  { label: "Login", href: "/login" },
-];
+import { BUTTON, CREATOR_URL, ISSUES_URL, NAV_LINKS, REPO_URL } from "@/lib/site";
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -42,7 +33,7 @@ const CHANNELS = [
   {
     name: "Issues",
     handle: "Report a bug",
-    href: `${REPO_URL}/issues/new`,
+    href: ISSUES_URL,
     icon: (
       <>
         <rect x="6" y="6" width="8" height="10" rx="4" />
@@ -53,7 +44,7 @@ const CHANNELS = [
   {
     name: "Creator",
     handle: "@hanseeeh",
-    href: "https://github.com/hanseeeh",
+    href: CREATOR_URL,
     icon: (
       <>
         <circle cx="10" cy="7" r="3.2" />
@@ -74,7 +65,7 @@ export function SiteFooter() {
           </Link>
           <nav aria-label="Footer" className="mt-8">
             <ul className="space-y-3 text-[17px] text-mist/75">
-              {LINKS.map((link) => (
+              {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <a href={link.href} className="transition-colors hover:text-mist">
                     {link.label}
@@ -124,18 +115,10 @@ export function SiteFooter() {
             Start your shelf now.
           </h2>
           <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
-            <Link
-              href="/login"
-              className="gradient-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-mist shadow-[0_12px_30px_-12px_rgb(0_51_255/0.8)] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-110"
-            >
+            <Link href="/login" className={BUTTON.primary}>
               Start your shelf
             </Link>
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border-2 border-mist/80 px-6 py-3 text-[15px] font-semibold transition-colors hover:border-lilac hover:text-lilac"
-            >
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON.outline}>
               Star on GitHub
             </a>
           </div>

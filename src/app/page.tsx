@@ -5,8 +5,7 @@ import { EntryPreview, LogPreview, Reveal, ShelfPreview, SortPreview } from "@/c
 import { BackdropShapes } from "@/components/home/backdrop-shapes";
 import { SiteFooter } from "@/components/home/site-footer";
 import { SiteNav } from "@/components/nav/site-nav";
-
-const REPO_URL = "https://github.com/hanseeeh/PlayLog";
+import { BUTTON, ISSUES_URL, REPO_URL } from "@/lib/site";
 
 const STATUS_CHIPS = ["Playing", "Completed", "Backlog", "Dropped", "Wishlist"];
 
@@ -56,7 +55,7 @@ const GLOWS = [
 
 export default function HomePage() {
   return (
-    <main id="top" className="relative flex-1 text-mist">
+    <main className="relative flex-1 text-mist">
       <PageGlow />
       <SiteNav />
 
@@ -70,16 +69,10 @@ export default function HomePage() {
             Every game you&apos;ve played, standing on one shelf.
           </p>
           <div className="pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="#about"
-              className="rounded-full border-2 border-mist/80 px-6 py-3 text-[15px] font-semibold transition-colors hover:border-lilac hover:text-lilac"
-            >
+            <Link href="#about" className={BUTTON.outline}>
               See how it works
             </Link>
-            <Link
-              href="/login"
-              className="gradient-3 rounded-full px-7 py-3.5 text-[15px] font-semibold text-mist shadow-[0_12px_30px_-12px_rgb(0_51_255/0.8)] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lilac"
-            >
+            <Link href="/login" className={BUTTON.primary}>
               Start your shelf
             </Link>
           </div>
@@ -91,12 +84,10 @@ export default function HomePage() {
 
         <section id="about" className="relative scroll-mt-24">
           <div className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-36">
-            <div>
-              <h2 className="wordmark text-[clamp(2.2rem,5.8vw,5.75rem)] uppercase leading-[0.9] tracking-[-0.04em]">
-                <span className="block md:whitespace-nowrap">A shelf,</span>
-                <span className="block md:whitespace-nowrap">not a spreadsheet.</span>
-              </h2>
-            </div>
+            <h2 className="wordmark text-[clamp(2.2rem,5.8vw,5.75rem)] uppercase leading-[0.9] tracking-[-0.04em]">
+              <span className="block md:whitespace-nowrap">A shelf,</span>
+              <span className="block md:whitespace-nowrap">not a spreadsheet.</span>
+            </h2>
 
             <div className="mt-14 grid gap-4 md:mt-20 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
               <Reveal className="lg:col-span-7 lg:row-span-2">
@@ -240,10 +231,10 @@ export default function HomePage() {
             </p>
             <div className="mt-10 grid grid-cols-2 justify-center gap-3 sm:inline-grid">
               <a
-                href={`${REPO_URL}/issues/new`}
+                href={ISSUES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border-2 border-mist/80 px-7 py-3.5 text-[15px] font-semibold transition-colors hover:border-lilac hover:text-lilac sm:min-w-[184px]"
+                className={`${BUTTON.outline} sm:min-w-[184px]`}
               >
                 Report a bug
               </a>
@@ -251,7 +242,7 @@ export default function HomePage() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="gradient-3 rounded-full border-2 border-transparent px-7 py-3.5 text-[15px] font-semibold text-mist shadow-[0_12px_30px_-12px_rgb(0_51_255/0.8)] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-110 sm:min-w-[184px]"
+                className={`${BUTTON.primary} sm:min-w-[184px]`}
               >
                 Star on GitHub
               </a>
