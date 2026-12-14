@@ -1,6 +1,5 @@
 import Link from "next/link";
-import GlowCursor from "@/components/backgrounds/glow-cursor";
-import Particles from "@/components/backgrounds/particles";
+import { HeroEffects } from "@/components/backgrounds/hero-effects";
 import { HeroProps } from "@/components/hero/hero-props";
 
 const LINKS = [
@@ -12,22 +11,7 @@ const LINKS = [
 export default function HomePage() {
   return (
     <main className="relative isolate flex min-h-svh flex-1 flex-col overflow-hidden bg-void text-mist">
-      <div className="absolute inset-0 -z-10">
-        <Particles
-          particleCount={340}
-          particleSpread={12}
-          speed={0.08}
-          particleColors={["#e9e8ff", "#a68cff", "#5b36a6", "#00f0ff"]}
-          particleBaseSize={170}
-          alphaParticles
-          glow={0.6}
-          twinkle={0.4}
-          hoverEffect="repel"
-        />
-      </div>
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <GlowCursor color="#00f0ff" secondaryColor="#00f0ff" intensity={1.4} trailWidth={2.5} linger={1.2} />
-      </div>
+      <HeroEffects />
 
       <header>
         <nav
