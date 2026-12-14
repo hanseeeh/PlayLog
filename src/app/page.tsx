@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { HeroEffects } from "@/components/backgrounds/hero-effects";
-import { HeroProps } from "@/components/hero/hero-props";
 
 const LINKS = [
   { href: "/", label: "Home", desktopOnly: true },
@@ -42,9 +41,8 @@ export default function HomePage() {
       </header>
 
       <section className="pointer-events-none flex flex-1 flex-col items-center justify-center px-4 pb-16 text-center">
-        <h1 className="wordmark relative mt-[0.7em] inline-block text-[clamp(2.6rem,13vw,12rem)] uppercase leading-[0.8] tracking-[-0.045em]">
+        <h1 className="wordmark text-[clamp(2.6rem,13vw,12rem)] uppercase leading-[0.8] tracking-[-0.045em]">
           PlayLog
-          <HeroProps />
         </h1>
         <p className="mt-8 max-w-[40ch] text-balance text-[18px] leading-[1.5] text-mist/80 md:mt-10 md:text-[21px]">
           Every game you&apos;ve played, standing on one shelf.
