@@ -1,46 +1,15 @@
 import Link from "next/link";
 import { HeroEffects } from "@/components/backgrounds/hero-effects";
-
-const LINKS = [
-  { href: "/", label: "Home", desktopOnly: true },
-  { href: "#about", label: "About", desktopOnly: false },
-  { href: "#support", label: "Support Us", desktopOnly: false },
-];
+import { SiteNav } from "@/components/nav/site-nav";
 
 export default function HomePage() {
   return (
     <main className="relative isolate flex min-h-svh flex-1 flex-col overflow-hidden bg-void text-mist">
       <HeroEffects />
 
-      <header>
-        <nav
-          className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 md:h-20 md:px-10"
-          aria-label="Main"
-        >
-          <Link href="/" className="wordmark shrink-0 text-[20px] uppercase tracking-[-0.03em]">
-            playlog
-          </Link>
-          <div className="flex items-center gap-4 text-[14px] font-semibold md:gap-8 md:text-[15px]">
-            {LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`whitespace-nowrap text-mist/75 transition-colors hover:text-mist ${link.desktopOnly ? "hidden md:inline" : ""}`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/login"
-              className="whitespace-nowrap rounded-full bg-mist px-4 py-2 text-void transition-colors hover:bg-cyan"
-            >
-              Login
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <SiteNav />
 
-      <section className="pointer-events-none flex flex-1 flex-col items-center justify-center px-4 pb-16 text-center">
+      <section className="pointer-events-none flex flex-1 flex-col items-center justify-center px-4 pb-16 pt-28 text-center">
         <h1 className="wordmark text-[clamp(2.6rem,13vw,12rem)] uppercase leading-[0.8] tracking-[-0.045em]">
           PlayLog
         </h1>
