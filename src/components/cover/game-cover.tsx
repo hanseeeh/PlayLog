@@ -2,7 +2,17 @@ import Image from "next/image";
 import { buildSpine, SPINE_FONTS } from "@/lib/spine";
 import type { Game } from "@/lib/types";
 
-export function GameCover({ game, sizes = "320px", className = "" }: { game: Game; sizes?: string; className?: string }) {
+export function GameCover({
+  game,
+  sizes = "320px",
+  className = "",
+  eager = false,
+}: {
+  game: Game;
+  sizes?: string;
+  className?: string;
+  eager?: boolean;
+}) {
   const style = buildSpine({ slug: game.slug, title: game.title, palette: game.palette, rating: null, hours: null });
   const font = SPINE_FONTS[style.font];
   const year = game.releaseDate.slice(0, 4);
@@ -19,7 +29,14 @@ export function GameCover({ game, sizes = "320px", className = "" }: { game: Gam
       style={{ background: style.base, color: style.ink }}
     >
       {game.coverUrl ? (
-        <Image src={game.coverUrl} alt={`${game.title} cover`} fill sizes={sizes} className="object-cover" />
+        <Image
+          src={game.coverUrl}
+          alt={`${game.title} cover`}
+          fill
+          sizes={sizes}
+          loading={eager ? "eager" : "lazy"}
+          className="object-cover"
+        />
       ) : (
         <div className="absolute inset-0 flex flex-col" aria-label={`${game.title} cover`} role="img">
           {style.layout === "label" && (

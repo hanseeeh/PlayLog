@@ -24,12 +24,12 @@ body {
 }
 
 .cabinet {
-  --shelf-h: 280px;
+  --shelf-h: clamp(220px, 44vh, 400px);
 }
 
 @media (max-width: 640px) {
   .cabinet {
-    --shelf-h: 220px;
+    --shelf-h: clamp(200px, 34vh, 300px);
   }
 }
 

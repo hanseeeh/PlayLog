@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { groupEntries, type GroupBy, sortEntries, type SortBy } from "@/lib/shelf";
 import type { Entry, Platform } from "@/lib/types";
-import { Spine } from "./spine";
+import { ShelfTrack } from "./shelf-track";
 
 type Option<T extends string> = { value: T; label: string };
 
@@ -79,30 +79,12 @@ export function ShelfBoard({ entries }: { entries: Entry[] }) {
           onChange={setPlatform}
         />
         <p className="ml-auto hidden text-[11px] text-muted lg:block">
-          Height is your rating. Thickness is hours played.
+          Height is your rating. Thickness is hours played. Click a case to pull it out.
         </p>
       </div>
 
-      <div className="cabinet mt-8 overflow-hidden rounded-[6px] bg-cabinet p-2 shadow-[0_40px_60px_-30px_rgb(0_0_0/0.45)] md:p-3">
-        <div className="rounded-[3px] border border-white/5 bg-[radial-gradient(ellipse_at_top,#2a241e_0%,#15120f_70%)]">
-          {groups.map((group) => (
-            <div key={group.key} className="relative">
-              <div className="flex items-baseline justify-between px-5 pt-6 md:px-8">
-                <h2 className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-paper/80">{group.label}</h2>
-                <span className="font-mono text-[10px] text-paper/40">{String(group.entries.length).padStart(2, "0")}</span>
-              </div>
-              <div className="shelf-scroll flex items-end gap-[3px] overflow-x-auto px-5 pt-16 md:px-8" style={{ minHeight: "calc(var(--shelf-h) + 4rem)" }}>
-                {group.entries.length === 0 ? (
-                  <p className="self-center pb-10 font-serif text-[14px] italic text-paper/30">Nothing on this shelf yet.</p>
-                ) : (
-                  group.entries.map((entry, index) => <Spine key={entry.id} entry={entry} index={index} />)
-                )}
-              </div>
-              <div className="h-3 bg-gradient-to-b from-plank to-[#221d18] shadow-[0_14px_20px_-8px_rgb(0_0_0/0.8)]" />
-            </div>
-          ))}
-          <div className="h-6" />
-        </div>
+      <div className="mt-8">
+        <ShelfTrack groups={groups} />
       </div>
     </section>
   );
