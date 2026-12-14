@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroBackground } from "@/components/backgrounds/hero-background";
+import Particles from "@/components/backgrounds/particles";
 
 const LINKS = [
   { href: "/", label: "Home", desktopOnly: true },
@@ -11,7 +11,17 @@ export default function HomePage() {
   return (
     <main className="relative isolate flex min-h-svh flex-1 flex-col overflow-hidden bg-void text-mist">
       <div className="absolute inset-0 -z-10">
-        <HeroBackground />
+        <Particles
+          particleCount={340}
+          particleSpread={12}
+          speed={0.08}
+          particleColors={["#e9e8ff", "#a68cff", "#5b36a6", "#00f0ff"]}
+          particleBaseSize={170}
+          alphaParticles
+          glow={0.6}
+          twinkle={0.4}
+          hoverEffect="repel"
+        />
       </div>
 
       <header>
