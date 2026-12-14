@@ -41,7 +41,7 @@ export function LandingShelf({ entries, height }: { entries: Entry[]; height: st
           <ShelfSpine key={entry.id} entry={entry} lean={index === 5 || index === entries.length - 1} />
         ))}
       </div>
-      <div className="wood-plank h-4 rounded-[2px]" />
+      <div className="shelf-edge h-4 rounded-[2px]" />
     </div>
   );
 }

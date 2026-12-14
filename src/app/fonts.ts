@@ -1,4 +1,15 @@
-import { Anton, Bebas_Neue, DM_Serif_Display, Fraunces, Geist, Geist_Mono, Space_Mono, Syne } from "next/font/google";
+import {
+  Anton,
+  Bebas_Neue,
+  DM_Serif_Display,
+  Electrolize,
+  Fraunces,
+  Geist,
+  Geist_Mono,
+  Pixelify_Sans,
+  Space_Mono,
+  Syne,
+} from "next/font/google";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
@@ -21,6 +32,10 @@ const spaceMono = Space_Mono({ variable: "--font-space-mono", weight: ["400", "7
 
 const syne = Syne({ variable: "--font-syne", weight: ["700", "800"], subsets: ["latin"] });
 
-export const fontVariables = [geist, geistMono, fraunces, anton, bebas, dmSerif, spaceMono, syne]
+const pixelify = Pixelify_Sans({ variable: "--font-pixelify", subsets: ["latin"] });
+
+const electrolize = Electrolize({ variable: "--font-electrolize", weight: "400", subsets: ["latin"] });
+
+export const fontVariables = [geist, geistMono, fraunces, anton, bebas, dmSerif, spaceMono, syne, pixelify, electrolize]
   .map((font) => font.variable)
   .join(" ");
