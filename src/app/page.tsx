@@ -67,7 +67,7 @@ export default function HomePage() {
         <section className="mx-auto flex max-w-[1280px] flex-col px-5 pb-0 pt-14 md:px-10 md:pt-24">
           <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-star">A game journal</p>
           <h1 className="mt-5 max-w-[15ch] font-serif text-[2.75rem] font-semibold leading-[1.02] tracking-tight md:text-7xl">
-            Every game you play, <span className="font-normal italic text-wood-light">on one shelf.</span>
+            Every game you play, <span className="font-normal italic text-oak-light">on one shelf.</span>
           </h1>
           <p className="mt-6 max-w-[46ch] text-[16px] leading-relaxed text-cream/70 md:text-[17px]">
             PlayLog keeps a record of the games you have played and turns it into a bookshelf you can browse, sort, and
@@ -76,7 +76,7 @@ export default function HomePage() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/login"
-              className="wood rounded-full px-7 py-3 text-[14px] font-semibold text-cream shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_10px_24px_-8px_rgb(0_0_0/0.7)] transition-transform hover:-translate-y-0.5"
+              className="wood rounded-full px-7 py-3 text-[14px] font-semibold text-night shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_10px_24px_-8px_rgb(0_0_0/0.7)] transition-transform hover:-translate-y-0.5"
             >
               Start your shelf
             </Link>
@@ -112,7 +112,7 @@ export default function HomePage() {
                   key={feature.number}
                   className="grid grid-cols-[3.25rem_1fr] gap-5 rounded-[6px] border border-cream/10 bg-night-soft/70 p-6 backdrop-blur-sm"
                 >
-                  <span className="wood flex h-12 w-12 items-center justify-center rounded-[4px] font-mono text-[13px] font-semibold text-cream shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]">
+                  <span className="wood flex h-12 w-12 items-center justify-center rounded-[4px] font-mono text-[13px] font-semibold text-night shadow-[inset_0_1px_0_rgb(255_255_255/0.6)]">
                     {feature.number}
                   </span>
                   <div>
@@ -135,9 +135,7 @@ export default function HomePage() {
               <dl className="mt-9 grid gap-6">
                 {ANATOMY_NOTES.map((note) => (
                   <div key={note.label} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-cream/10 pt-5">
-                    <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-wood-light">
-                      {note.label}
-                    </dt>
+                    <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-oak">{note.label}</dt>
                     <dd className="text-[14.5px] leading-relaxed text-cream/70">{note.body}</dd>
                   </div>
                 ))}
@@ -164,12 +162,12 @@ export default function HomePage() {
         </section>
 
         <section id="support" className="mx-auto max-w-[1280px] scroll-mt-10 px-5 py-28 md:px-10 md:py-36">
-          <div className="wood relative overflow-hidden rounded-[8px] px-8 py-14 text-center shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_30px_60px_-30px_rgb(0_0_0/0.8)] md:px-16 md:py-20">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cream/75">Support us</p>
+          <div className="wood relative overflow-hidden rounded-[8px] px-8 py-14 text-center text-night shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_30px_60px_-30px_rgb(0_0_0/0.8)] md:px-16 md:py-20">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-oak-dark">Support us</p>
             <h2 className="mx-auto mt-4 max-w-[20ch] font-serif text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
               Help keep the shelf free.
             </h2>
-            <p className="mx-auto mt-5 max-w-[52ch] text-[15.5px] leading-relaxed text-cream/85">
+            <p className="mx-auto mt-5 max-w-[52ch] text-[15.5px] leading-relaxed text-night/75">
               PlayLog is an independent project built and run by one developer. A star, a bug report, or a word to a
               friend who plays too many games goes a long way.
             </p>
@@ -186,7 +184,7 @@ export default function HomePage() {
                 href={`${REPO_URL}/issues`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-cream/50 px-7 py-3 text-[14px] font-semibold text-cream transition-colors hover:border-cream"
+                className="rounded-full border border-night/30 px-7 py-3 text-[14px] font-semibold text-night transition-colors hover:border-night"
               >
                 Report an issue
               </a>
@@ -196,7 +194,7 @@ export default function HomePage() {
       </main>
 
       <footer className="wood-plank">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[12px] text-cream/85 md:px-10">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[12px] text-night/80 md:px-10">
           <span className="font-semibold">playlog</span>
           <span>Game artwork from Steam. PlayLog is not affiliated with Valve.</span>
         </div>
