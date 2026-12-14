@@ -1,25 +1,12 @@
-"use client";
+'use client';
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import GooeyNav from "@/components/nav/gooey-nav";
-
-const SECTIONS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "Support", href: "#support" },
-];
-
-const MENU = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "Support Us", href: "#support" },
-  { label: "Login", href: "/login" },
-];
+import { EASE } from "@/lib/motion";
+import { NAV_LINKS, SECTIONS } from "@/lib/site";
 
 const GOOEY = {
   theme: "dark" as const,
@@ -27,9 +14,15 @@ const GOOEY = {
   activeTextColor: "#ffffff",
   colors: ["#977dff", "#0033ff", "#f2e6ee"],
   frame: false,
+  style: {
+    "--gn-ink": "#ffffff",
+    "--gn-muted": "rgb(255 255 255 / 0.82)",
+    "--gn-font": "var(--nav-font)",
+    "--gn-x": "var(--nav-x)",
+    "--gn-y": "var(--nav-y)",
+    "--gn-gap": "var(--nav-gap)",
+  } as CSSProperties,
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const PANELS = ["bg-lilac", "bg-cobalt", "bg-void"];
 
@@ -70,7 +63,7 @@ function useActiveSection() {
   const lockUntil = useRef(0);
 
   useEffect(() => {
-    const ids = SECTIONS.map((section) => section.href.slice(1));
+    const elements = SECTIONS.map((section) => document.getElementById(section.href.slice(1)));
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -78,11 +71,10 @@ function useActiveSection() {
       const line = window.innerHeight * 0.4;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let next = 0;
-      ids.forEach((id, index) => {
-        const element = document.getElementById(id);
+      elements.forEach((element, index) => {
         if (element && element.getBoundingClientRect().top <= line) next = index;
       });
-      if (atBottom) next = ids.length - 1;
+      if (atBottom) next = elements.length - 1;
       setActive(next);
     };
     const onScroll = () => {
@@ -227,10 +219,10 @@ export function SiteNav() {
                 />
               ))}
 
-              <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 content-center ">
+              <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 content-center">
                 <nav aria-label="Main">
                   <ul className="flex flex-col gap-[clamp(0.75rem,3.2vh,2.25rem)]">
-                    {MENU.map((item, index) => (
+                    {NAV_LINKS.map((item, index) => (
                       <li key={item.label} className="overflow-hidden">
                         <motion.div
                           initial={reduce ? false : { y: "110%", rotate: 4 }}
@@ -242,8 +234,7 @@ export function SiteNav() {
                           <Link
                             href={item.href}
                             onClick={() => {
-                              const index = SECTIONS.findIndex((section) => section.href === item.href);
-                              if (index >= 0) pick(index);
+                              if (index < SECTIONS.length) pick(index);
                               setOpen(false);
                             }}
                             className="wordmark group inline-flex items-center gap-4 text-[clamp(1.75rem,min(5.2vw,8vh),4.5rem)] uppercase leading-[1.05] tracking-[-0.03em] text-mist transition-colors hover:text-lilac"
@@ -266,45 +257,8 @@ export function SiteNav() {
         aria-label="Sections"
         className={`fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 transition-opacity duration-300 md:bottom-6 ${open ? "pointer-events-none opacity-0" : ""}`}
       >
-        <div className="rounded-full border border-mist/10 bg-void/60 p-1.5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur-xl">
-          <div className="hidden md:block">
-            <GooeyNav
-              items={SECTIONS}
-              activeIndex={active}
-              onChange={pick}
-              size="lg"
-              style={
-                {
-                  "--gn-ink": "#ffffff",
-                  "--gn-muted": "rgb(255 255 255 / 0.82)",
-                  "--gn-font": "15px",
-                  "--gn-x": "20px",
-                  "--gn-y": "10px",
-                  "--gn-gap": "6px",
-                } as CSSProperties
-              }
-              {...GOOEY}
-            />
-          </div>
-          <div className="md:hidden">
-            <GooeyNav
-              items={SECTIONS}
-              activeIndex={active}
-              onChange={pick}
-              size="sm"
-              style={
-                {
-                  "--gn-ink": "#ffffff",
-                  "--gn-muted": "rgb(255 255 255 / 0.82)",
-                  "--gn-font": "13px",
-                  "--gn-x": "12px",
-                  "--gn-y": "8px",
-                  "--gn-gap": "2px",
-                } as CSSProperties
-              }
-              {...GOOEY}
-            />
-          </div>
+        <div className="rounded-full border border-mist/10 bg-void/60 p-1.5 [--nav-font:13px] [--nav-gap:2px] [--nav-x:12px] [--nav-y:8px] md:[--nav-font:15px] md:[--nav-gap:6px] md:[--nav-x:20px] md:[--nav-y:10px] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur-xl">
+          <GooeyNav items={SECTIONS} activeIndex={active} onChange={pick} {...GOOEY} />
         </div>
       </nav>
     </>
