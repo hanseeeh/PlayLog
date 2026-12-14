@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #0a0e27;
-  --color-daisy: #5b36a6;
-  --color-daisy-light: #8b6bd9;
-  --color-cyan: #00f0ff;
-  --color-mist: #e9e8ff;
+  --color-void: #00033d;
+  --color-indigo: #0600ab;
+  --color-cobalt: #0033ff;
+  --color-lilac: #977dff;
+  --color-mist: #f2e6ee;
 }
 
 @theme inline {
@@ -37,4 +37,129 @@ body {
 
 .fade-in {
   animation: fade-in 1200ms ease-out both;
+}
+
+.spine-skyline {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(6 0 171 / 0.75) 0 34px,
+    transparent 34px 38px,
+    rgb(151 125 255 / 0.3) 38px 60px,
+    transparent 60px 64px,
+    rgb(0 51 255 / 0.4) 64px 112px,
+    transparent 112px 116px,
+    rgb(151 125 255 / 0.45) 116px 132px,
+    transparent 132px 136px,
+    rgb(6 0 171 / 0.6) 136px 176px,
+    transparent 176px 180px
+  );
+  clip-path: polygon(
+    0% 40%,
+    3% 40%,
+    3% 20%,
+    6% 20%,
+    6% 52%,
+    9% 52%,
+    9% 30%,
+    13% 30%,
+    13% 12%,
+    16% 12%,
+    16% 46%,
+    20% 46%,
+    20% 26%,
+    24% 26%,
+    24% 58%,
+    27% 58%,
+    27% 18%,
+    31% 18%,
+    31% 36%,
+    35% 36%,
+    35% 8%,
+    38% 8%,
+    38% 44%,
+    42% 44%,
+    42% 24%,
+    46% 24%,
+    46% 54%,
+    50% 54%,
+    50% 16%,
+    54% 16%,
+    54% 38%,
+    58% 38%,
+    58% 22%,
+    61% 22%,
+    61% 50%,
+    65% 50%,
+    65% 10%,
+    69% 10%,
+    69% 34%,
+    73% 34%,
+    73% 56%,
+    76% 56%,
+    76% 20%,
+    80% 20%,
+    80% 42%,
+    84% 42%,
+    84% 14%,
+    87% 14%,
+    87% 48%,
+    91% 48%,
+    91% 28%,
+    95% 28%,
+    95% 52%,
+    100% 52%,
+    100% 100%,
+    0% 100%
+  );
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.9), transparent);
+}
+
+.gradient-3 {
+  background: linear-gradient(165deg, #977dff 0%, #0033ff 60%, #0600ab 100%);
+}
+
+.gradient-3-text {
+  background: linear-gradient(180deg, #f2e6ee 0%, #977dff 48%, #0033ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@keyframes drift-a {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -28px;
+  }
+}
+
+@keyframes drift-b {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 18px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift-a {
+    animation: drift-a 9s ease-in-out infinite alternate;
+  }
+
+  .drift-b {
+    animation: drift-b 12s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
 }
