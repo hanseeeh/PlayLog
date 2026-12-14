@@ -15,7 +15,7 @@ export function GameCover({ game, sizes = "320px", className = "" }: { game: Gam
 
   return (
     <div
-      className={`@container relative aspect-[3/4] overflow-hidden rounded-[2px] ${className}`}
+      className={`@container relative aspect-[2/3] overflow-hidden rounded-[2px] ${className}`}
       style={{ background: style.base, color: style.ink }}
     >
       {game.coverUrl ? (

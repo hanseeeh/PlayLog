@@ -1,3 +1,4 @@
+import { steamCover } from "@/lib/steam";
 import type { Game } from "@/lib/types";
 
 export const GAMES: Game[] = [
@@ -12,8 +13,9 @@ export const GAMES: Game[] = [
     tagline: "A shattered kingdom, a broken ring, and a land that rewards every detour.",
     summary:
       "You arrive in the Lands Between as one of the Tarnished, called back to claim a throne nobody else can hold. The world is open from the first minute, and almost every horizon hides a ruin, a cave, or a boss that will teach you something the hard way.",
-    palette: { base: "#c9a227", accent: "#2b2a26" },
-    coverUrl: null,
+    palette: { base: "#a97f4f", accent: "#593c14" },
+    steamAppId: 1245620,
+    coverUrl: steamCover(1245620),
   },
   {
     id: 113112,
@@ -26,8 +28,9 @@ export const GAMES: Game[] = [
     tagline: "Every death sends you home, and home keeps getting more interesting.",
     summary:
       "Zagreus wants out of the underworld, and his father would rather he stayed. Each escape attempt is a short, fast run through shifting chambers, while the story moves forward between runs through the gods, shades, and family who wait at the House.",
-    palette: { base: "#b3261e", accent: "#f2c14e" },
-    coverUrl: null,
+    palette: { base: "#d98a6e", accent: "#2c4c54" },
+    steamAppId: 1145360,
+    coverUrl: steamCover(1145360),
   },
   {
     id: 11737,
@@ -40,8 +43,9 @@ export const GAMES: Game[] = [
     tagline: "Twenty-two minutes, one solar system, and a mystery that only knowledge can solve.",
     summary:
       "A small wooden ship, a loop that resets when the sun explodes, and a handful of planets that each behave like a puzzle box. Nothing you carry survives the loop except what you have learned, which turns curiosity into the only real upgrade.",
-    palette: { base: "#e07a2e", accent: "#1d2b53" },
-    coverUrl: null,
+    palette: { base: "#3d2d24", accent: "#e3c95c" },
+    steamAppId: 753640,
+    coverUrl: steamCover(753640),
   },
   {
     id: 26113,
@@ -54,8 +58,9 @@ export const GAMES: Game[] = [
     tagline: "A detective wakes up with no memory and twenty-four voices in his head.",
     summary:
       "There is a body hanging behind the hostel, and you are the cop sent to solve it, if you can remember your own name first. Combat is replaced by conversation, and your skills argue with each other, flatter you, and occasionally lie.",
-    palette: { base: "#8e3b46", accent: "#e9d8a6" },
-    coverUrl: null,
+    palette: { base: "#664836", accent: "#d8bc9a" },
+    steamAppId: 632470,
+    coverUrl: steamCover(632470),
   },
   {
     id: 26226,
@@ -68,8 +73,9 @@ export const GAMES: Game[] = [
     tagline: "A mountain, a climber, and the part of her that would rather she turned back.",
     summary:
       "Madeline climbs Celeste Mountain one tight screen at a time. The platforming is precise and demanding, but generous with checkpoints, and the story about anxiety and self-acceptance lands harder because you earned every ledge.",
-    palette: { base: "#6c4bb4", accent: "#f28ab2" },
-    coverUrl: null,
+    palette: { base: "#533634", accent: "#ebc598" },
+    steamAppId: 504230,
+    coverUrl: steamCover(504230),
   },
   {
     id: 14593,
@@ -82,8 +88,9 @@ export const GAMES: Game[] = [
     tagline: "A fallen bug kingdom, drawn by hand and hiding more than it shows.",
     summary:
       "Beneath a quiet town lies Hallownest, a vast underground ruin full of tunnels, ghosts, and things that bite. The map is something you buy and fill in yourself, which makes getting lost part of the design rather than a mistake.",
-    palette: { base: "#2e3a59", accent: "#dde3ea" },
-    coverUrl: null,
+    palette: { base: "#858079", accent: "#06121c" },
+    steamAppId: 367520,
+    coverUrl: steamCover(367520),
   },
   {
     id: 119388,
@@ -98,6 +105,7 @@ export const GAMES: Game[] = [
     summary:
       "A familiar kingdom gets new layers: floating islands above, a dark depth below, and a set of building powers that turn every problem into an engineering question. Half the fun is solving things in ways the designers clearly saw coming, and the other half is when they did not.",
     palette: { base: "#2f7d6d", accent: "#e8d9a8" },
+    steamAppId: null,
     coverUrl: null,
   },
   {
@@ -111,8 +119,9 @@ export const GAMES: Game[] = [
     tagline: "A tadpole in your head and a party that remembers everything you do.",
     summary:
       "A tabletop-style RPG where almost every encounter can be talked through, sneaked past, or set on fire. Companions have opinions about your choices, and the game keeps track of far more consequences than it ever tells you about.",
-    palette: { base: "#5b2333", accent: "#d4af37" },
-    coverUrl: null,
+    palette: { base: "#3891c0", accent: "#4e3131" },
+    steamAppId: 1086940,
+    coverUrl: steamCover(1086940),
   },
   {
     id: 114795,
@@ -125,8 +134,9 @@ export const GAMES: Game[] = [
     tagline: "Student by day, phantom thief by night, always running out of calendar.",
     summary:
       "A year in Tokyo split between classes, part-time jobs, and dungeons built from other people's distorted hearts. The style is relentless, and the real challenge is deciding how to spend each afternoon.",
-    palette: { base: "#d7191f", accent: "#111111" },
-    coverUrl: null,
+    palette: { base: "#8c1218", accent: "#eec8a7" },
+    steamAppId: 1687950,
+    coverUrl: steamCover(1687950),
   },
   {
     id: 19560,
@@ -139,8 +149,9 @@ export const GAMES: Game[] = [
     tagline: "Reconnect a broken country, one carefully balanced parcel at a time.",
     summary:
       "Sam carries cargo across a hostile, empty America, building roads and shelters that other players can find and use. It is slow, strange, and deliberately lonely, with the occasional reminder that someone else passed this way.",
-    palette: { base: "#1f2a30", accent: "#c8b68e" },
-    coverUrl: null,
+    palette: { base: "#f8d779", accent: "#5c4c1c" },
+    steamAppId: 1850570,
+    coverUrl: steamCover(1850570),
   },
   {
     id: 17000,
@@ -153,8 +164,9 @@ export const GAMES: Game[] = [
     tagline: "An overgrown farm, a small town, and seasons that pass faster than you think.",
     summary:
       "You leave an office job to restore your grandfather's farm in Pelican Town. Crops, fishing, mines, and friendships all compete for the same short days, and somehow it never feels like work.",
-    palette: { base: "#6ba34a", accent: "#f4e3b1" },
-    coverUrl: null,
+    palette: { base: "#0674db", accent: "#6bf1e2" },
+    steamAppId: 413150,
+    coverUrl: steamCover(413150),
   },
   {
     id: 8952,
@@ -167,8 +179,9 @@ export const GAMES: Game[] = [
     tagline: "A boy, a forest, and a facility you were never meant to see.",
     summary:
       "A short, wordless journey from a dark woodland into something much worse. Every puzzle is folded into the world so quietly that it feels like moving forward rather than solving anything.",
-    palette: { base: "#c9ccc8", accent: "#1b1b1b" },
-    coverUrl: null,
+    palette: { base: "#690b0c", accent: "#f5838a" },
+    steamAppId: 304430,
+    coverUrl: steamCover(304430),
   },
   {
     id: 26950,
@@ -181,8 +194,9 @@ export const GAMES: Game[] = [
     tagline: "Sixty souls, one ghost ship, and a pocket watch that shows the moment of death.",
     summary:
       "An insurance investigator boards a merchant ship that drifted home with no one alive. Each frozen memory is a clue, and naming every crew member and their fate means reading uniforms, accents, and seating plans like a detective.",
-    palette: { base: "#e8e1c9", accent: "#2a2a2a" },
-    coverUrl: null,
+    palette: { base: "#34341c", accent: "#ddf4f3" },
+    steamAppId: 653530,
+    coverUrl: steamCover(653530),
   },
   {
     id: 76253,
@@ -196,8 +210,9 @@ export const GAMES: Game[] = [
     tagline: "A one-armed shinobi and a sword fight built entirely on rhythm.",
     summary:
       "Set in a war-torn Sengoku Japan, Sekiro strips away builds and stats and leaves you with posture, parries, and nerve. Every boss is a duel that ends the moment you finally learn its timing.",
-    palette: { base: "#7a1712", accent: "#d8c3a5" },
-    coverUrl: null,
+    palette: { base: "#657690", accent: "#3c1c14" },
+    steamAppId: 814380,
+    coverUrl: steamCover(814380),
   },
   {
     id: 115289,
@@ -211,8 +226,9 @@ export const GAMES: Game[] = [
     tagline: "Hornet climbs toward a citadel of silk and song.",
     summary:
       "A new kingdom, a faster heroine, and a climb upward instead of down. Hornet moves with acrobatic speed, and the world she explores is as dense and secretive as the first game's.",
-    palette: { base: "#a3213b", accent: "#f1e4d3" },
-    coverUrl: null,
+    palette: { base: "#c04e3d", accent: "#e8b87a" },
+    steamAppId: 1030300,
+    coverUrl: steamCover(1030300),
   },
   {
     id: 150244,
@@ -225,8 +241,9 @@ export const GAMES: Game[] = [
     tagline: "A murder in a Bavarian abbey, told in the margins of an illuminated manuscript.",
     summary:
       "A journeyman artist gets drawn into a killing and a town's long memory over twenty-five years. The whole game looks like a living manuscript, and its real subject is how history gets written and rewritten.",
-    palette: { base: "#e9dfc7", accent: "#9e2b25" },
-    coverUrl: null,
+    palette: { base: "#573d29", accent: "#c4a67e" },
+    steamAppId: 1205520,
+    coverUrl: steamCover(1205520),
   },
   {
     id: 251833,
@@ -239,8 +256,9 @@ export const GAMES: Game[] = [
     tagline: "Poker hands, absurd multipliers, and one more run.",
     summary:
       "You play poker hands to beat score targets, then bend the rules with jokers that multiply, duplicate, and break the math. Each run is a small engine you build on the fly, and some of them become ridiculous.",
-    palette: { base: "#2e5ba8", accent: "#e2463f" },
-    coverUrl: null,
+    palette: { base: "#1d476b", accent: "#e2c587" },
+    steamAppId: 2379780,
+    coverUrl: steamCover(2379780),
   },
   {
     id: 250616,
@@ -253,8 +271,9 @@ export const GAMES: Game[] = [
     tagline: "A kingdom without a king, and an election decided by popularity and steel.",
     summary:
       "A fantasy JRPG about a royal succession turned public contest, with a calendar, companions, and turn-based battles. It borrows the rhythm of a school-life RPG and moves it onto the road.",
-    palette: { base: "#1e4d6b", accent: "#e6c35c" },
-    coverUrl: null,
+    palette: { base: "#b77220", accent: "#f6efde" },
+    steamAppId: 2679460,
+    coverUrl: steamCover(2679460),
   },
   {
     id: 1877,
@@ -267,8 +286,9 @@ export const GAMES: Game[] = [
     tagline: "A mercenary, a stolen chip, and a city that never stops selling something.",
     summary:
       "Night City is dense, loud, and vertical, and V has a ghost of a dead rockstar living in their head. The main story is short and personal, while the side jobs paint a much bigger, bleaker picture.",
-    palette: { base: "#f3e600", accent: "#111111" },
-    coverUrl: null,
+    palette: { base: "#fcf404", accent: "#443125" },
+    steamAppId: 1091500,
+    coverUrl: steamCover(1091500),
   },
   {
     id: 23733,
@@ -281,8 +301,9 @@ export const GAMES: Game[] = [
     tagline: "A small fox, a big world, and a manual written in a language you cannot read.",
     summary:
       "An isometric adventure where the instruction booklet is scattered across the world in pages, mostly in an unknown script. The deeper you read, the more the game reveals that it was showing you everything all along.",
-    palette: { base: "#e8743b", accent: "#3a7d7c" },
-    coverUrl: null,
+    palette: { base: "#4c5727", accent: "#f3f07b" },
+    steamAppId: 553420,
+    coverUrl: steamCover(553420),
   },
   {
     id: 135994,
@@ -295,8 +316,9 @@ export const GAMES: Game[] = [
     tagline: "A glowing blob in a well full of animals and secrets layered like an onion.",
     summary:
       "A dark, pixel-dense world with no combat to speak of, just tools that get used in ways you do not expect. The surface game is short, and the secrets underneath keep going long after.",
-    palette: { base: "#12161c", accent: "#6fd6c7" },
-    coverUrl: null,
+    palette: { base: "#373a6e", accent: "#bdcecc" },
+    steamAppId: 813230,
+    coverUrl: steamCover(813230),
   },
   {
     id: 290647,
@@ -310,6 +332,7 @@ export const GAMES: Game[] = [
     summary:
       "Each level introduces a gimmick, plays with it for ten minutes, and throws it away for the next one. It is joyful, inventive, and built around the controller in your hands.",
     palette: { base: "#dde5ee", accent: "#1f6feb" },
+    steamAppId: null,
     coverUrl: null,
   },
   {
@@ -323,8 +346,9 @@ export const GAMES: Game[] = [
     tagline: "A letter from a dead wife and a town wrapped in fog.",
     summary:
       "James Sunderland follows a letter into a town that seems to know him better than he knows himself. The remake rebuilds the original in close, oppressive detail while keeping its quiet, unsettling heart.",
-    palette: { base: "#6e6a5e", accent: "#b3261e" },
-    coverUrl: null,
+    palette: { base: "#7c7a77", accent: "#fcf5f1" },
+    steamAppId: 2124490,
+    coverUrl: steamCover(2124490),
   },
   {
     id: 252476,
@@ -338,8 +362,9 @@ export const GAMES: Game[] = [
     tagline: "Midgar is behind you, and the whole world opens up ahead.",
     summary:
       "The second part of the remake trilogy leaves the city and roams a wide, colourful world. It is packed with side activities, card games, and a story that keeps reminding you it knows how the original ended.",
-    palette: { base: "#2c3e6b", accent: "#a9c6e8" },
-    coverUrl: null,
+    palette: { base: "#fbd87e", accent: "#6a1926" },
+    steamAppId: 2909400,
+    coverUrl: steamCover(2909400),
   },
   {
     id: 72,
@@ -352,8 +377,9 @@ export const GAMES: Game[] = [
     tagline: "Two portals, one sarcastic AI, and a facility falling apart around you.",
     summary:
       "A puzzle game about thinking with portals, held together by excellent writing and a co-op mode that tests friendships.",
-    palette: { base: "#e9ecef", accent: "#f28c28" },
-    coverUrl: null,
+    palette: { base: "#6fbcd5", accent: "#041c24" },
+    steamAppId: 620,
+    coverUrl: steamCover(620),
   },
   {
     id: 5895,
@@ -365,8 +391,9 @@ export const GAMES: Game[] = [
     genres: ["Adventure"],
     tagline: "A robed traveller and a distant mountain.",
     summary: "A short pilgrimage across sand and ruins, sometimes shared with a stranger you can only reach by chiming.",
-    palette: { base: "#c8553d", accent: "#f2d0a4" },
-    coverUrl: null,
+    palette: { base: "#fcd48b", accent: "#6a4719" },
+    steamAppId: 638230,
+    coverUrl: steamCover(638230),
   },
   {
     id: 12517,
@@ -378,8 +405,9 @@ export const GAMES: Game[] = [
     genres: ["RPG"],
     tagline: "The RPG where nobody has to die.",
     summary: "A child falls into a world of monsters and can choose to fight, spare, or befriend every one of them.",
-    palette: { base: "#111111", accent: "#f2c230" },
-    coverUrl: null,
+    palette: { base: "#b4b4b4", accent: "#820202" },
+    steamAppId: 391540,
+    coverUrl: steamCover(391540),
   },
   {
     id: 11198,
@@ -391,8 +419,9 @@ export const GAMES: Game[] = [
     genres: ["Adventure", "Narrative"],
     tagline: "A fire lookout, a walkie-talkie, and a summer in the Wyoming wilderness.",
     summary: "A quiet story about running away, told almost entirely through radio conversations with your supervisor.",
-    palette: { base: "#e4572e", accent: "#29335c" },
-    coverUrl: null,
+    palette: { base: "#fbac1c", accent: "#702f13" },
+    steamAppId: 383870,
+    coverUrl: steamCover(383870),
   },
   {
     id: 136625,
@@ -404,7 +433,8 @@ export const GAMES: Game[] = [
     genres: ["Puzzle", "Cozy"],
     tagline: "A life told through the boxes you unpack.",
     summary: "You never see the person whose things you are unpacking, but every move tells you a little more about them.",
-    palette: { base: "#f3c6a5", accent: "#5c7aea" },
-    coverUrl: null,
+    palette: { base: "#db9299", accent: "#40355a" },
+    steamAppId: 1135690,
+    coverUrl: steamCover(1135690),
   },
 ];

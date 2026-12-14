@@ -19,6 +19,7 @@ export type Game = {
   tagline: string;
   summary: string;
   palette: Palette;
+  steamAppId: number | null;
   coverUrl: string | null;
 };
 
