@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { ShelfBoard } from "@/components/shelf/shelf-board";
 import { ENTRIES } from "@/lib/mock/entries";
 import { shelfStats } from "@/lib/shelf";
 
-export default function Home() {
+export const metadata: Metadata = { title: "Your shelf" };
+
+export default function ShelfPage() {
   const stats = shelfStats(ENTRIES);
 
   return (

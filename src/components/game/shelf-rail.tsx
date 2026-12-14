@@ -27,7 +27,7 @@ export function ShelfRail({ entries, currentSlug }: { entries: Entry[]; currentS
         })}
       </div>
       <Link
-        href="/"
+        href="/shelf"
         className="vertical-text absolute right-3 top-1/2 hidden -translate-y-1/2 text-[9.5px] font-bold uppercase tracking-[0.22em] transition-opacity hover:opacity-60 lg:block"
       >
         Back to shelf

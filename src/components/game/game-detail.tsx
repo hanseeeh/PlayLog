@@ -39,7 +39,7 @@ export async function GameDetail({ params }: { params: Promise<{ slug: string }>
             />
           </CoverReveal>
         </div>
-        <Link href="/" className="relative text-[9.5px] font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-60">
+        <Link href="/shelf" className="relative text-[9.5px] font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-60">
           Back to shelf
         </Link>
       </section>

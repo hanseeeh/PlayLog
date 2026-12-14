@@ -9,7 +9,7 @@ export function SiteHeader({ label }: { label: string }) {
         </Link>
         <span className="hidden justify-self-center font-serif md:block text-[14px] text-ink/80">{label}</span>
         <nav className="flex gap-5 whitespace-nowrap justify-self-end text-[10.5px] font-semibold uppercase tracking-[0.18em] md:gap-8">
-          <Link href="/" className="transition-opacity hover:opacity-60">
+          <Link href="/shelf" className="transition-opacity hover:opacity-60">
             Shelf
           </Link>
           <Link href="/search" className="transition-opacity hover:opacity-60">
