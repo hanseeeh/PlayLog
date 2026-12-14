@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 
