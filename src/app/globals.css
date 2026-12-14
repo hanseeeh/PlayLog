@@ -1,14 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f6f4ef;
-  --color-card: #ffffff;
-  --color-ink: #151413;
-  --color-muted: #7a756c;
-  --color-line: #e3dfd6;
-  --color-signal: #d2412f;
   --color-void: #0a0e27;
-  --color-void-soft: #121740;
   --color-daisy: #5b36a6;
   --color-daisy-light: #8b6bd9;
   --color-cyan: #00f0ff;
@@ -18,108 +11,12 @@
 @theme inline {
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-fraunces);
   --font-pixel: var(--font-geist-pixel);
   --font-body: var(--font-electrolize);
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  font-family: var(--font-geist), system-ui, sans-serif;
-}
-
-.shelf-wall {
-  --shelf-h: clamp(220px, 44vh, 400px);
-  background: linear-gradient(180deg, #d3dadb 0%, #c5cfd1 100%);
-}
-
-@media (max-width: 640px) {
-  .shelf-wall {
-    --shelf-h: clamp(200px, 34vh, 300px);
-  }
-}
-
-.shelf-plank {
-  background: linear-gradient(180deg, #a87a52 0%, #8a5d3a 22%, #6e4628 100%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.25),
-    0 10px 16px -6px rgb(40 24 12 / 0.45);
-}
-
-.spine-sheen {
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.24) 0%,
-    rgb(255 255 255 / 0.12) 12%,
-    rgb(255 255 255 / 0) 32%,
-    rgb(0 0 0 / 0) 72%,
-    rgb(0 0 0 / 0.2) 100%
-  );
-}
-
-.cover-sheen {
-  background: linear-gradient(
-    90deg,
-    rgb(0 0 0 / 0.22) 0%,
-    rgb(255 255 255 / 0.18) 2.5%,
-    rgb(0 0 0 / 0.08) 5%,
-    rgb(0 0 0 / 0) 9%
-  );
-}
-
-.shelf-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 0.15) transparent;
-}
-
-.vertical-text {
-  writing-mode: vertical-rl;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.range {
-  appearance: none;
-  height: 22px;
-  background: transparent;
-  cursor: pointer;
-}
-
-.range::-webkit-slider-runnable-track {
-  height: 4px;
-  background: rgb(233 232 255 / 0.25);
-}
-
-.range::-moz-range-track {
-  height: 4px;
-  background: rgb(233 232 255 / 0.25);
-}
-
-.range::-webkit-slider-thumb {
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  margin-top: -7px;
-  background: var(--color-cyan);
-  border-radius: 2px;
-}
-
-.range::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border: 0;
-  background: var(--color-cyan);
-  border-radius: 2px;
-}
-
-.range:focus-visible {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 4px;
+  background: var(--color-void);
+  color: var(--color-mist);
+  font-family: var(--font-electrolize), system-ui, sans-serif;
 }

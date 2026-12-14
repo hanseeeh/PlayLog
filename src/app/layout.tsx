@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "PlayLog", template: "%s · PlayLog" },
-  description: "A personal game journal shaped like a bookshelf.",
+  description: "Every game you have played, on one shelf.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
