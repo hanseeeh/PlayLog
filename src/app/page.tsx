@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AeroShards from "@/components/backgrounds/aero-shards";
+import { HeroBackground } from "@/components/backgrounds/hero-background";
 
 const LINKS = [
   { href: "/", label: "Home", desktopOnly: true },
@@ -11,13 +11,7 @@ export default function HomePage() {
   return (
     <main className="relative isolate flex min-h-svh flex-1 flex-col overflow-hidden bg-void text-mist">
       <div className="absolute inset-0 -z-10">
-        <AeroShards
-          shardColor="#5b36a6"
-          accentColor="#a68cff"
-          backgroundColor="#0a0e27"
-          placement="right"
-          markers="plus"
-        />
+        <HeroBackground />
       </div>
 
       <header>
