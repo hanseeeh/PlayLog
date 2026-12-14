@@ -19,7 +19,7 @@
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-serif: var(--font-fraunces);
-  --font-pixel: var(--font-pixelify);
+  --font-pixel: var(--font-geist-pixel);
   --font-body: var(--font-electrolize);
 }
 
@@ -95,22 +95,3 @@ body {
     0 0 26px -4px rgb(0 240 255 / 0.65);
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-.twinkle {
-  animation: twinkle 3.2s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .twinkle {
-    animation: none;
-  }
-}

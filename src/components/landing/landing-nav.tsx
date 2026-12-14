@@ -16,7 +16,7 @@ export function LandingNav() {
             <span className="h-7 w-[6px] bg-mist" />
             <span className="h-6 w-[4px] origin-bottom-left rotate-12 bg-cyan" />
           </span>
-          <span className="font-pixel text-[19px] font-bold tracking-tight md:text-[22px]">playlog</span>
+          <span className="font-pixel text-[19px] tracking-tight md:text-[22px]">playlog</span>
         </Link>
         <div className="flex items-center gap-3.5 md:gap-9">
           {LINKS.map((link) => (
@@ -30,7 +30,7 @@ export function LandingNav() {
           ))}
           <Link
             href="/login"
-            className="whitespace-nowrap rounded-[4px] bg-cyan px-3.5 py-1.5 font-pixel text-[13px] md:px-5 md:py-2 md:text-[15px] font-bold text-void transition-transform hover:-translate-y-0.5 glow-cyan"
+            className="whitespace-nowrap rounded-[4px] bg-cyan px-3.5 py-1.5 font-pixel text-[13px] md:px-5 md:py-2 md:text-[15px] text-void transition-transform hover:-translate-y-0.5 glow-cyan"
           >
             Login
           </Link>
