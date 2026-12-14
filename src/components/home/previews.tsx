@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { EASE } from "@/lib/motion";
 
 type Spine = {
   title: string;
@@ -128,8 +129,6 @@ const SHELF: Spine[] = [
   },
 ];
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 function spineSize(spine: Spine, height: number) {
   return {
     height: Math.round(height * (0.55 + (spine.rating / 5) * 0.45)),
@@ -163,6 +162,11 @@ function Frame({ children, className = "" }: { children: ReactNode; className?: 
   );
 }
 
+const HIDDEN = { opacity: 0, y: 28 };
+const SHOWN = { opacity: 1, y: 0 };
+const QUICK = { duration: 0.2 };
+const ITEM = { hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } };
+
 function useReveal() {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { amount: 0.3 });
@@ -184,12 +188,21 @@ export function Reveal({
     <div ref={ref} className={className}>
       <motion.div
         className="h-full"
-        initial={reduce ? false : { opacity: 0, y: 28 }}
-        animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
-        transition={show ? { duration: 0.7, ease: EASE, delay } : { duration: 0.2 }}
+        initial={reduce ? false : HIDDEN}
+        animate={show ? SHOWN : HIDDEN}
+        transition={show ? { duration: 0.7, ease: EASE, delay } : QUICK}
       >
         {children}
       </motion.div>
+    </div>
+  );
+}
+
+function Replay({ children }: { children: (play: boolean, reduce: boolean) => ReactNode }) {
+  const { ref, show, reduce } = useReveal();
+  return (
+    <div ref={ref}>
+      <Fragment key={show ? "on" : "off"}>{children(show, reduce)}</Fragment>
     </div>
   );
 }
@@ -201,7 +214,7 @@ export function ShelfPreview() {
       <Frame>
         <div className="flex items-center justify-between text-[13px] text-mist/60">
           <span>Your shelf</span>
-          <span>10 games</span>
+          <span>{SHELF.length} games</span>
         </div>
         <div className="mt-6 overflow-hidden">
           <div className="flex items-end gap-[3px]">
@@ -211,7 +224,7 @@ export function ShelfPreview() {
                 className="origin-bottom"
                 initial={reduce ? false : { scaleY: 0, opacity: 0 }}
                 animate={show ? { scaleY: 1, opacity: 1 } : { scaleY: 0, opacity: 0 }}
-                transition={show ? { duration: 0.6, ease: EASE, delay: 0.15 + index * 0.06 } : { duration: 0.2 }}
+                transition={show ? { duration: 0.6, ease: EASE, delay: 0.15 + index * 0.06 } : QUICK}
                 whileHover={{ y: -10 }}
               >
                 <MiniSpine spine={spine} height={250} />
@@ -236,7 +249,7 @@ const PICK_STATUS = ["Playing", "Completed", "Backlog"];
 
 function LogDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
   const [typed, setTyped] = useState(0);
-  const length = reduce && play ? QUERY.length : typed;
+  const length = reduce ? QUERY.length : typed;
 
   useEffect(() => {
     if (!play || reduce || typed >= QUERY.length) return;
@@ -262,13 +275,13 @@ function LogDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
             <motion.ul
               className="space-y-2"
               initial={reduce ? false : "hidden"}
-              animate="playn"
-              variants={{ playn: { transition: { staggerChildren: 0.12 } } }}
+              animate="shown"
+              variants={{ shown: { transition: { staggerChildren: 0.12 } } }}
             >
               {RESULTS.map((result) => (
                 <motion.li
                   key={result.title}
-                  variants={{ hidden: { opacity: 0, y: 10 }, playn: { opacity: 1, y: 0 } }}
+                  variants={ITEM}
                   transition={{ duration: 0.4, ease: EASE }}
                   className={`rounded-[14px] px-4 py-3 ${result.picked ? "bg-lilac/[0.08] ring-1 ring-lilac/50" : ""}`}
                 >
@@ -326,12 +339,7 @@ function LogDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
 }
 
 export function LogPreview() {
-  const { ref, show, reduce } = useReveal();
-  return (
-    <div ref={ref}>
-      <LogDemo key={show ? "on" : "off"} play={show} reduce={reduce} />
-    </div>
-  );
+  return <Replay>{(play, reduce) => <LogDemo play={play} reduce={reduce} />}</Replay>;
 }
 
 const DETAILS = [
@@ -349,7 +357,7 @@ export function EntryPreview() {
       <motion.div
         initial={reduce ? false : { y: 60, rotate: -8, opacity: 0 }}
         animate={show ? { y: 0, rotate: 0, opacity: 1 } : { y: 60, rotate: -8, opacity: 0 }}
-        transition={show ? { duration: 0.8, ease: EASE } : { duration: 0.2 }}
+        transition={show ? { duration: 0.8, ease: EASE } : QUICK}
       >
         <MiniSpine spine={SHELF[1]} height={330} />
       </motion.div>
@@ -359,25 +367,19 @@ export function EntryPreview() {
           animate={show ? "shown" : "hidden"}
           variants={{ shown: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } } }}
         >
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}
-            className="flex flex-wrap items-center justify-between gap-3"
-          >
+          <motion.div variants={ITEM} className="flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-[26px] font-bold tracking-[-0.01em]">Hades</h3>
             <span className="rounded-full bg-lilac px-3 py-1 text-[13px] font-semibold text-void">Completed</span>
           </motion.div>
           <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
             {DETAILS.map((detail) => (
-              <motion.div key={detail.label} variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}>
+              <motion.div key={detail.label} variants={ITEM}>
                 <dt className="text-[13px] text-mist/55">{detail.label}</dt>
                 <dd className="mt-1 text-[16px] font-semibold">{detail.value}</dd>
               </motion.div>
             ))}
           </dl>
-          <motion.blockquote
-            variants={{ hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0 } }}
-            className="mt-7 text-[16px] leading-[1.6] text-mist/80"
-          >
+          <motion.blockquote variants={ITEM} className="mt-7 text-[16px] leading-[1.6] text-mist/80">
             One more run turned into three weeks. Every escape attempt taught me something, and the story kept rewarding
             me for failing.
           </motion.blockquote>
@@ -398,6 +400,11 @@ function groupsFor(key: GroupKey) {
   const labels = [...new Set(SHELF.map((spine) => String(spine[field])))].sort().reverse().slice(0, 2);
   return labels.map((label) => ({ label, spines: SHELF.filter((spine) => spine[field] === label).slice(0, 4) }));
 }
+
+const GROUPS = Object.fromEntries(GROUP_BY.map((key) => [key, groupsFor(key)])) as Record<
+  GroupKey,
+  ReturnType<typeof groupsFor>
+>;
 
 function SortDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
   const [active, setActive] = useState(0);
@@ -435,7 +442,7 @@ function SortDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
       </div>
       <div className="mt-7 grid min-h-[230px] grid-cols-2 gap-6">
         <AnimatePresence mode="popLayout" initial={false}>
-          {groupsFor(key).map((group) => (
+          {GROUPS[key].map((group) => (
             <motion.div
               key={`${key}-${group.label}`}
               className="min-w-0"
@@ -460,12 +467,7 @@ function SortDemo({ play, reduce }: { play: boolean; reduce: boolean }) {
 }
 
 export function SortPreview() {
-  const { ref, show, reduce } = useReveal();
-  return (
-    <div ref={ref}>
-      <SortDemo key={show ? "on" : "off"} play={show} reduce={reduce} />
-    </div>
-  );
+  return <Replay>{(play, reduce) => <SortDemo play={play} reduce={reduce} />}</Replay>;
 }
 
 const FOOTER_SPINES = [SHELF[0], SHELF[3], SHELF[1], SHELF[2], SHELF[5], SHELF[8], SHELF[4]];
