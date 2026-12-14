@@ -10,7 +10,6 @@
 
 @theme inline {
   --font-sans: var(--font-archivo);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
@@ -144,18 +143,16 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .drift-a {
     animation: drift-a 9s ease-in-out infinite alternate;
   }
 
   .drift-b {
     animation: drift-b 12s ease-in-out infinite alternate;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
   }
 }
 
