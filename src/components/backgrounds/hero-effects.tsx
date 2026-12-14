@@ -15,52 +15,56 @@ function whenIdle(callback: () => void) {
   return () => clearTimeout(id);
 }
 
-export function HeroEffects() {
-  const [particles, setParticles] = useState(false);
-  const [glow, setGlow] = useState(false);
+export function HeroParticles() {
+  const [ready, setReady] = useState(false);
 
-  useEffect(() => whenIdle(() => setParticles(true)), []);
+  useEffect(() => whenIdle(() => setReady(true)), []);
+
+  return (
+    <div className="fade-in absolute inset-0 -z-10">
+      {ready && (
+        <Particles
+          particleCount={220}
+          particleSpread={12}
+          speed={0.08}
+          particleColors={["#f2e6ee", "#977dff", "#0033ff", "#977dff"]}
+          particleBaseSize={190}
+          alphaParticles
+          glow={0.6}
+          twinkle={0.4}
+          hoverEffect="repel"
+          pixelRatio={1}
+        />
+      )}
+    </div>
+  );
+}
+
+export function PageGlow() {
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!finePointer || reduced) return;
-    const start = () => setGlow(true);
+    const start = () => setReady(true);
     window.addEventListener("pointermove", start, { once: true, passive: true });
     return () => window.removeEventListener("pointermove", start);
   }, []);
 
+  if (!ready) return null;
+
   return (
-    <>
-      <div className="fade-in absolute inset-0 -z-10">
-        {particles && (
-          <Particles
-            particleCount={220}
-            particleSpread={12}
-            speed={0.08}
-            particleColors={["#e9e8ff", "#a68cff", "#5b36a6", "#00f0ff"]}
-            particleBaseSize={190}
-            alphaParticles
-            glow={0.6}
-            twinkle={0.4}
-            hoverEffect="repel"
-            pixelRatio={1}
-          />
-        )}
-      </div>
-      {glow && (
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <GlowCursor
-            color="#00f0ff"
-            secondaryColor="#00f0ff"
-            intensity={1.4}
-            trailWidth={2.5}
-            linger={1.2}
-            quality="medium"
-            maxDevicePixelRatio={1}
-          />
-        </div>
-      )}
-    </>
+    <div className="pointer-events-none fixed inset-0 z-0">
+      <GlowCursor
+        color="#977dff"
+        secondaryColor="#0033ff"
+        intensity={1.4}
+        trailWidth={2.5}
+        linger={1.2}
+        quality="medium"
+        maxDevicePixelRatio={1}
+      />
+    </div>
   );
 }
