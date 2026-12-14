@@ -65,7 +65,7 @@ export async function GameDetail({ params }: { params: Promise<{ slug: string }>
 
         <FadeUp delay={0.14}>
           <div className="mt-10 h-px w-full max-w-md bg-line" />
-          <dl className="mt-8 grid max-w-xl gap-x-10 gap-y-3 sm:grid-cols-2">
+          <dl className="mt-8 grid max-w-xl gap-x-10 gap-y-3 xl:grid-cols-2">
             <Meta label="Developer" value={game.developer} />
             <Meta label="Released" value={formatDate(game.releaseDate)} />
             <Meta label="Genres" value={game.genres.join(", ")} />
