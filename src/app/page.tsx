@@ -5,6 +5,7 @@ import { EntryPreview, LogPreview, Reveal, ShelfPreview, SortPreview } from "@/c
 import { BackdropShapes } from "@/components/home/backdrop-shapes";
 import { LibraryShowcase } from "@/components/home/library-showcase";
 import { SiteFooter } from "@/components/home/site-footer";
+import { StartCallout } from "@/components/home/start-callout";
 import { SiteNav } from "@/components/nav/site-nav";
 import { BUTTON, ISSUES_URL, REPO_URL } from "@/lib/site";
 
@@ -204,6 +205,8 @@ export default function HomePage() {
         </section>
 
         <LibraryShowcase />
+
+        <StartCallout />
 
         <section id="support" className="relative scroll-mt-24">
           <div
