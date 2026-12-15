@@ -57,7 +57,7 @@ const CHANNELS = [
 export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden pt-16 md:pt-24">
-      <div className="mx-auto grid max-w-[1920px] gap-14 px-5 md:px-10 lg:grid-cols-[1fr_1.15fr_1.2fr] lg:items-end lg:gap-10">
+      <div className="mx-auto grid max-w-[1920px] gap-14 px-5 md:px-10 lg:grid-cols-[1fr_1.15fr_1.2fr] xl:grid-cols-[1fr_1fr_1.6fr] lg:items-end lg:gap-10">
         <div>
           <Link href="/" className="flex items-center gap-3">
             <Image src="/logo.png" alt="" width={64} height={64} className="h-14 w-14" />
@@ -111,8 +111,9 @@ export function SiteFooter() {
         <div className="lg:text-right">
           <FooterShelf />
           <div className="mt-2 h-2 rounded-[2px] bg-lilac" />
-          <h2 className="wordmark mt-8 text-balance text-[clamp(1.9rem,3.4vw,2.75rem)] uppercase leading-[0.95] tracking-[-0.03em]">
-            Start your shelf now<span className="ml-[0.08em]">.</span>
+          <h2 className="wordmark mt-8 whitespace-nowrap text-[clamp(1rem,5vw,2.75rem)] uppercase leading-[0.98] tracking-[-0.03em] lg:text-[1.75vw] xl:text-[min(2.15vw,2.6rem)]">
+            <span className="block">Start your game shelf</span>
+            <span className="block">right now</span>
           </h2>
           <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
             <Link href="/login" className={BUTTON.primary}>
