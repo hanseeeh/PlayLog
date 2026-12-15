@@ -2,9 +2,10 @@
 
 import { motion, MotionConfig } from "motion/react";
 import { useSearchParams } from "next/navigation";
-import { useState, type ComponentProps, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { PlayerShelf } from "@/components/public/login/player-shelf";
-import { PASSWORD_MIN, type Provider } from "@/lib/account";
+import { Field } from "@/components/shared/field";
+import { NAME_MAX, PASSWORD_MAX, PASSWORD_MIN, type Provider } from "@/lib/account";
 import { authClient } from "@/lib/auth-client";
 import { openPage } from "@/lib/open-page";
 import { BUTTON } from "@/lib/site";
@@ -30,19 +31,6 @@ function errorMessage(error: AuthError) {
   }
   if (error?.status === 429) return "Too many tries. Wait a minute, then try again.";
   return "PlayLog could not reach your account. Check your connection and try again.";
-}
-
-function Field({ label, hint, ...props }: ComponentProps<"input"> & { label: string; hint?: string }) {
-  return (
-    <label className="block">
-      <span className="text-[15px] font-semibold">{label}</span>
-      <input
-        {...props}
-        className="mt-2 h-13 w-full rounded-[14px] bg-void/60 px-4 text-[16px] text-mist ring-1 ring-mist/25 transition-shadow placeholder:text-mist/50 autofill:shadow-[inset_0_0_0_60px_var(--color-void)] autofill:[-webkit-text-fill-color:var(--color-mist)] focus:outline-2 focus:outline-lilac"
-      />
-      {hint && <span className="mt-1.5 block text-[14px] text-mist/65">{hint}</span>}
-    </label>
-  );
 }
 
 function Quests({ quests }: { quests: { label: string; done: boolean }[] }) {
@@ -229,7 +217,7 @@ export function LoginScreen({
                     name="name"
                     autoComplete="nickname"
                     placeholder="Shown on your spine"
-                    maxLength={24}
+                    maxLength={NAME_MAX}
                     required
                     value={name}
                     onChange={(event) => setName(event.target.value)}
@@ -252,7 +240,7 @@ export function LoginScreen({
                     type={visible ? "text" : "password"}
                     autoComplete={isNew ? "new-password" : "current-password"}
                     minLength={isNew ? PASSWORD_MIN : undefined}
-                    maxLength={128}
+                    maxLength={PASSWORD_MAX}
                     required
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}

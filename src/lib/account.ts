@@ -1,4 +1,6 @@
+export const NAME_MAX = 24;
 export const PASSWORD_MIN = 8;
+export const PASSWORD_MAX = 128;
 
 export const PROVIDERS = [
   { id: "google", label: "Google" },

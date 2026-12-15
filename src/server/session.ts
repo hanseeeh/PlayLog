@@ -20,3 +20,15 @@ export async function getUser() {
   const session = await readSession(requestHeaders);
   return session?.user ?? null;
 }
+
+export async function getAccount() {
+  const user = await getUser();
+  if (!user) return null;
+  const { auth } = await import("@/server/auth");
+  const accounts = await auth.api.listUserAccounts({ headers: await headers() });
+  return {
+    name: user.name,
+    email: user.email,
+    hasPassword: accounts.some(({ providerId }) => providerId === "credential"),
+  };
+}
