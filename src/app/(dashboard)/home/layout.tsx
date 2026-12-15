@@ -8,7 +8,16 @@ import { SpineLoader } from "@/components/shared/library/loading";
 import { RawgCredit } from "@/components/shared/library/rawg-credit";
 import { UserNav } from "@/components/dashboard/user-nav";
 import { readLibrary } from "@/server/library-store";
-import { getUser } from "@/server/session";
+import { AccountUnavailable, getUser } from "@/server/session";
+
+async function loadUser() {
+  try {
+    return { user: await getUser() };
+  } catch (error) {
+    if (error instanceof AccountUnavailable) return null;
+    throw error;
+  }
+}
 
 async function loadLibrary(userId: string) {
   try {
@@ -20,7 +29,19 @@ async function loadLibrary(userId: string) {
 }
 
 async function Account({ children }: { children: ReactNode }) {
-  const user = await getUser();
+  const account = await loadUser();
+  if (!account) {
+    return (
+      <div role="alert" className="max-w-[52ch] py-16">
+        <h1 className="text-[28px] font-bold tracking-[-0.01em]">PlayLog can&apos;t reach your account</h1>
+        <p className="mt-3 text-[17px] leading-[1.6] text-mist/75">
+          You are still logged in and your library is safe. Check your connection or try another network, then refresh
+          this page.
+        </p>
+      </div>
+    );
+  }
+  const { user } = account;
   if (!user) redirect("/login");
   const entries = await loadLibrary(user.id);
   return (
