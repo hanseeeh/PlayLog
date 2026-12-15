@@ -1,16 +1,17 @@
 'use client';
 
-import { useInView } from "motion/react";
-import Image from "next/image";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Cover } from "@/components/shared/library/cover";
 import { ShelfSkeletons, SpineLoader } from "@/components/shared/library/loading";
 import { useLibrary } from "@/components/shared/library/library-provider";
 import { Pagination } from "@/components/shared/library/pagination";
 import { Select } from "@/components/shared/library/select";
-import { COVER_BOX, ONE_ROW, ShelfItem, ShelfRows } from "@/components/shared/library/shelf";
+import { ONE_ROW, ShelfItem, ShelfRows } from "@/components/shared/library/shelf";
 import {
   PAGE_SIZE,
+  pickGenre,
   STATUSES,
   type Game,
   type GamePage,
@@ -20,17 +21,11 @@ import {
   type Status,
   type Tag,
 } from "@/lib/games";
+import { getJson } from "@/lib/get-json";
 import { BUTTON } from "@/lib/site";
 
 const FIELD =
   "h-12 rounded-full bg-mist/[0.07] px-5 text-[16px] text-mist ring-1 ring-mist/15 placeholder:text-mist/50 focus:outline-2 focus:outline-lilac";
-
-async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
-  const response = await fetch(url, { signal });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(data?.error ?? "Something went wrong. Try again.");
-  return data;
-}
 
 function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: ReactNode }) {
   return (
@@ -60,62 +55,31 @@ const LIBRARY_SORTS: Record<string, (a: LibraryEntry, b: LibraryEntry) => number
 const LIBRARY_SORT_OPTIONS = Object.keys(LIBRARY_SORTS).map((name) => ({ value: name, label: name }));
 const STATUS_OPTIONS = STATUSES.map((status) => ({ value: status, label: status }));
 
-function Cover({ game }: { game: Game }) {
-  const known = game.cover !== undefined;
-  const ref = useRef<HTMLDivElement>(null);
-  const visible = useInView(ref, { once: true, margin: "200px" });
-  const [src, setSrc] = useState<string | null>(known ? (game.cover ?? game.image) : null);
-  const [loaded, setLoaded] = useState(known && !src);
-
-  useEffect(() => {
-    if (known || !visible) return;
-    const controller = new AbortController();
-    getJson<{ url: string | null }>(
-      `/api/covers/${game.id}?${new URLSearchParams({ name: game.title.slice(0, 300) })}`,
-      controller.signal,
-    )
-      .then(({ url }) => {
-        setSrc(url ?? game.image);
-        if (!url && !game.image) setLoaded(true);
-      })
-      .catch(() => {
-        if (controller.signal.aborted) return;
-        setSrc(game.image);
-        if (!game.image) setLoaded(true);
-      });
-    return () => controller.abort();
-  }, [known, visible, game.id, game.title, game.image]);
-
-  return (
-    <div ref={ref} className={`${COVER_BOX} ${loaded ? "bg-indigo" : "skeleton"}`}>
-      {loaded && !src && (
-        <span className="absolute inset-0 grid place-items-center p-4 text-center text-[17px] font-bold leading-[1.2] text-mist/85">
-          {game.title}
-        </span>
-      )}
-      {src && (
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 220px, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 46vw"
-          onLoad={() => setLoaded(true)}
-          onError={() => {
-            if (src !== game.image) setSrc(game.image);
-            else setSrc(null);
-            if (src === game.image || !game.image) setLoaded(true);
-          }}
-          className={`object-cover transition-opacity duration-500 ${known || loaded ? "opacity-100" : "opacity-0"}`}
-        />
-      )}
-    </div>
-  );
-}
-
 function ShelfGame({ game, className, children }: { game: Game; className?: string; children: ReactNode }) {
+  const { signedIn } = useLibrary();
+  const href = `/home/game/${game.slug}`;
   return (
-    <ShelfItem cover={<Cover game={game} />} className={className}>
-      <h3 className="text-[16px] font-bold leading-[1.25]">{game.title}</h3>
+    <ShelfItem
+      cover={
+        signedIn ? (
+          <Link href={href} tabIndex={-1} aria-hidden="true">
+            <Cover game={game} />
+          </Link>
+        ) : (
+          <Cover game={game} />
+        )
+      }
+      className={className}
+    >
+      <h3 className="text-[16px] font-bold leading-[1.25]">
+        {signedIn ? (
+          <Link href={href} className="transition-colors hover:text-lilac">
+            {game.title}
+          </Link>
+        ) : (
+          game.title
+        )}
+      </h3>
       <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.5] text-mist/65">
         {[game.released?.slice(0, 4), game.platforms.map((platform) => platform.name).join(", ")]
           .filter(Boolean)
@@ -127,14 +91,14 @@ function ShelfGame({ game, className, children }: { game: Game; className?: stri
 }
 
 function OwnedGame({ entry, className }: { entry: LibraryEntry; className?: string }) {
-  const { setStatus, remove } = useLibrary();
+  const { update, remove } = useLibrary();
   return (
     <ShelfGame game={entry} className={className}>
       <Select
         label={`Status for ${entry.title}`}
         value={entry.status}
         options={STATUS_OPTIONS}
-        onChange={(value) => setStatus(entry.id, value as Status)}
+        onChange={(value) => update(entry.id, { status: value as Status })}
       />
       <button
         type="button"
@@ -275,7 +239,7 @@ export function MyGames({
   );
 }
 
-function FoundGame({ game, owned, className }: { game: Game; owned: boolean; className?: string }) {
+export function FoundGame({ game, owned, className }: { game: Game; owned: boolean; className?: string }) {
   const { add } = useLibrary();
   return (
     <ShelfGame game={game} className={className}>
@@ -291,8 +255,6 @@ function FoundGame({ game, owned, className }: { game: Game; owned: boolean; cla
   );
 }
 
-const BROAD_GENRES = ["action", "indie", "casual"];
-
 function favoriteGenre(entries: LibraryEntry[]) {
   const counts = new Map<string, { genre: Tag; count: number }>();
   for (const { status, genres } of entries) {
@@ -302,7 +264,7 @@ function favoriteGenre(entries: LibraryEntry[]) {
     }
   }
   const ranked = [...counts.values()].sort((a, b) => b.count - a.count).map(({ genre }) => genre);
-  return ranked.find(({ slug }) => !BROAD_GENRES.includes(slug)) ?? ranked[0];
+  return pickGenre(ranked);
 }
 
 function Recommended({ defaults }: { defaults: LibraryDefaults | null }) {

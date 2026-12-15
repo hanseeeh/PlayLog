@@ -1,14 +1,15 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Game, LibraryEntry, Status } from "@/lib/games";
-import { addGame, getLocalLibrary, removeGame, saveLocalLibrary, setStatus, useLocalLibrary } from "@/lib/library";
+import type { EntryChange, Game, LibraryEntry } from "@/lib/games";
+import { addGame, getLocalLibrary, removeGame, saveLocalLibrary, updateGame, useLocalLibrary } from "@/lib/library";
 import { openPage } from "@/lib/open-page";
 
 type LibraryStore = {
+  signedIn: boolean;
   entries: LibraryEntry[];
   add: (game: Game) => void;
-  setStatus: (id: number, status: Status) => void;
+  update: (id: number, change: EntryChange) => Promise<boolean>;
   remove: (id: number) => void;
 };
 
@@ -27,26 +28,36 @@ async function send<T>(url: string, method: string, body?: unknown): Promise<T> 
   return data;
 }
 
+const updateLocal = async (id: number, change: EntryChange) => {
+  updateGame(id, change);
+  return true;
+};
+
 export function useLibrary(): LibraryStore {
   const account = useContext(AccountLibrary);
   const entries = useLocalLibrary();
-  return account ?? { entries, add: addGame, setStatus, remove: removeGame };
+  return account ?? { signedIn: false, entries, add: addGame, update: updateLocal, remove: removeGame };
 }
 
 export function LibraryProvider({ initial, children }: { initial: LibraryEntry[]; children: ReactNode }) {
   const [entries, setEntries] = useState(initial);
   const [error, setError] = useState("");
-  const queue = useRef<Promise<unknown>>(Promise.resolve());
+  const queue = useRef<Promise<boolean>>(Promise.resolve(true));
 
   const actions = useMemo(() => {
     const save = (change: (entries: LibraryEntry[]) => LibraryEntry[], request: () => Promise<unknown>) => {
       setError("");
       setEntries(change);
-      queue.current = queue.current.then(request).catch(async (reason: Error) => {
-        setError(reason.message);
-        const saved = await send<LibraryEntry[]>("/api/library", "GET").catch(() => null);
-        if (saved) setEntries(saved);
-      });
+      queue.current = queue.current
+        .then(request)
+        .then(() => true)
+        .catch(async (reason: Error) => {
+          setError(reason.message);
+          const saved = await send<LibraryEntry[]>("/api/library", "GET").catch(() => null);
+          if (saved) setEntries(saved);
+          return false;
+        });
+      return queue.current;
     };
     return {
       add: (game: Game) =>
@@ -57,10 +68,10 @@ export function LibraryProvider({ initial, children }: { initial: LibraryEntry[]
               : [{ ...game, status: "Backlog", addedAt: Date.now() }, ...current],
           () => send("/api/library", "POST", [{ id: game.id, slug: game.slug }]),
         ),
-      setStatus: (id: number, status: Status) =>
+      update: (id: number, change: EntryChange) =>
         save(
-          (current) => current.map((entry) => (entry.id === id ? { ...entry, status } : entry)),
-          () => send(`/api/library/${id}`, "PUT", { status }),
+          (current) => current.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)),
+          () => send(`/api/library/${id}`, "PUT", change),
         ),
       remove: (id: number) =>
         save(
@@ -79,11 +90,12 @@ export function LibraryProvider({ initial, children }: { initial: LibraryEntry[]
         const { added } = await send<{ added: number[] }>("/api/library", "POST", games);
         saveLocalLibrary(getLocalLibrary().filter(({ id }) => !added.includes(id)));
         setEntries(await send<LibraryEntry[]>("/api/library", "GET"));
+        return true;
       })
-      .catch(() => {});
+      .catch(() => false);
   }, []);
 
-  const store = useMemo(() => ({ entries, ...actions }), [entries, actions]);
+  const store = useMemo(() => ({ signedIn: true, entries, ...actions }), [entries, actions]);
 
   return (
     <AccountLibrary value={store}>

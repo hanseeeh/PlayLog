@@ -52,4 +52,31 @@ export const STATUSES = ["Playing", "Completed", "Backlog", "Dropped", "Wishlist
 
 export type Status = (typeof STATUSES)[number];
 
-export type LibraryEntry = Game & { status: Status; addedAt: number };
+export type PlayLog = {
+  rating: number | null;
+  hours: number | null;
+  platform: string | null;
+  startedOn: string | null;
+  finishedOn: string | null;
+  note: string;
+};
+
+export const MAX_RATING = 5;
+
+export const EMPTY_LOG: PlayLog = {
+  rating: null,
+  hours: null,
+  platform: null,
+  startedOn: null,
+  finishedOn: null,
+  note: "",
+};
+
+export type LibraryEntry = Game & { status: Status; addedAt: number; log?: PlayLog };
+
+export type EntryChange = { status?: Status; log?: PlayLog };
+
+const BROAD_GENRES = ["action", "indie", "casual"];
+
+export const pickGenre = (genres: Tag[]): Tag | undefined =>
+  genres.find(({ slug }) => !BROAD_GENRES.includes(slug)) ?? genres[0];

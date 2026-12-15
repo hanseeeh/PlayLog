@@ -1,4 +1,4 @@
-import { boolean, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, date, index, integer, jsonb, pgTable, primaryKey, real, text, timestamp } from "drizzle-orm/pg-core";
 import type { GameExtras, Status, Tag } from "@/lib/games";
 
 const moment = (name: string) => timestamp(name, { withTimezone: true });
@@ -119,6 +119,12 @@ export const libraryEntry = pgTable(
       .notNull()
       .references(() => game.id),
     status: text("status").$type<Status>().notNull().default("Backlog"),
+    rating: integer("rating"),
+    hours: real("hours"),
+    platform: text("platform"),
+    startedOn: date("started_on", { mode: "string" }),
+    finishedOn: date("finished_on", { mode: "string" }),
+    note: text("note").notNull().default(""),
     addedAt: moment("added_at").notNull().defaultNow(),
     updatedAt: updatedAt(),
   },

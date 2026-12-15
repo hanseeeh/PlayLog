@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from "react";
-import type { Game, LibraryEntry, Status } from "@/lib/games";
+import type { EntryChange, Game, LibraryEntry } from "@/lib/games";
 
 const STORAGE_KEY = "playlog-library";
 const EMPTY: LibraryEntry[] = [];
@@ -43,8 +43,8 @@ export function addGame(game: Game) {
   saveLocalLibrary([{ ...game, cover: undefined, status: "Backlog", addedAt: Date.now() }, ...entries]);
 }
 
-export function setStatus(id: number, status: Status) {
-  saveLocalLibrary(getLocalLibrary().map((entry) => (entry.id === id ? { ...entry, status } : entry)));
+export function updateGame(id: number, change: EntryChange) {
+  saveLocalLibrary(getLocalLibrary().map((entry) => (entry.id === id ? { ...entry, ...change } : entry)));
 }
 
 export function removeGame(id: number) {
