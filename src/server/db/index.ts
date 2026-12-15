@@ -1,7 +1,14 @@
 import "server-only";
-import { drizzle } from "drizzle-orm/postgres-js";
+import { neon } from "@neondatabase/serverless";
+import { drizzle as drizzleNeon } from "drizzle-orm/neon-http";
+import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
-const client = postgres(process.env.DATABASE_URL!, { prepare: false, max: 5, connect_timeout: 5, idle_timeout: 20 });
+const NEON_HOST = /@[^/]+\.neon\.tech[:/]/;
 
-export const db = drizzle(client);
+function connect(url: string) {
+  if (NEON_HOST.test(url)) return drizzleNeon(neon(url)) as unknown as ReturnType<typeof drizzlePostgres>;
+  return drizzlePostgres(postgres(url, { prepare: false, max: 5, connect_timeout: 5, idle_timeout: 20 }));
+}
+
+export const db = connect(process.env.DATABASE_URL ?? "");
