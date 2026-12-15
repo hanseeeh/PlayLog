@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import {
   useEffect,
   useLayoutEffect,
@@ -896,9 +897,15 @@ const GooeyNav = ({
           data-active={index === current ? "" : undefined}
         >
           {item.href ? (
-            <a href={item.href} {...shared}>
-              {content}
-            </a>
+            item.href.startsWith("/") ? (
+              <Link href={item.href} {...shared}>
+                {content}
+              </Link>
+            ) : (
+              <a href={item.href} {...shared}>
+                {content}
+              </a>
+            )
           ) : (
             <button type="button" {...shared}>
               {content}

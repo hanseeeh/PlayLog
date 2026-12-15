@@ -3,17 +3,19 @@ export const ISSUES_URL = `${REPO_URL}/issues/new`;
 export const CREATOR_URL = "https://github.com/hanseeeh";
 
 export const SECTIONS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "Support", href: "#support" },
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Features", id: "features" },
+  { label: "Library", id: "library" },
+  { label: "Support", id: "support" },
 ];
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "Support Us", href: "#support" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Features", href: "/#features" },
+  { label: "Library", href: "/library" },
+  { label: "Support Us", href: "/#support" },
   { label: "Login", href: "/login" },
 ];
 

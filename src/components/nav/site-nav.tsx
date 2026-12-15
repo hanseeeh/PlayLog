@@ -24,6 +24,12 @@ const GOOEY = {
   } as CSSProperties,
 };
 
+const LIBRARY_INDEX = SECTIONS.findIndex(({ id }) => id === "library");
+const sectionLinks = (base: string) =>
+  SECTIONS.map(({ label, id }) => ({ label, href: id === "library" ? "/library" : `${base}#${id}` }));
+const HOME_LINKS = sectionLinks("");
+const PAGE_LINKS = sectionLinks("/");
+
 const PANELS = ["bg-lilac", "bg-cobalt", "bg-void"];
 
 const MENU_SHAPES = [
@@ -58,12 +64,13 @@ const MENU_SHAPES = [
   { className: "right-[12%] top-[8%] h-[24px] w-[24px] rounded-[4px] bg-cobalt/70", rotate: 45, drift: "drift-a" },
 ];
 
-function useActiveSection() {
+function useActiveSection(fixed?: number) {
   const [active, setActive] = useState(0);
   const lockUntil = useRef(0);
 
   useEffect(() => {
-    const elements = SECTIONS.map((section) => document.getElementById(section.href.slice(1)));
+    if (fixed !== undefined) return;
+    const elements = SECTIONS.map(({ id }) => document.getElementById(id));
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -94,14 +101,14 @@ function useActiveSection() {
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("scrollend", onScrollEnd);
     };
-  }, []);
+  }, [fixed]);
 
   const pick = (index: number) => {
     lockUntil.current = performance.now() + 1200;
     setActive(index);
   };
 
-  return [active, pick] as const;
+  return [fixed ?? active, pick] as const;
 }
 
 function BurgerIcon({ open }: { open: boolean }) {
@@ -120,9 +127,9 @@ function BurgerIcon({ open }: { open: boolean }) {
   );
 }
 
-export function SiteNav() {
+export function SiteNav({ page = "home" }: { page?: "home" | "library" }) {
   const [open, setOpen] = useState(false);
-  const [active, pick] = useActiveSection();
+  const [active, pick] = useActiveSection(page === "library" ? LIBRARY_INDEX : undefined);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -257,8 +264,8 @@ export function SiteNav() {
         aria-label="Sections"
         className={`fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 transition-opacity duration-300 md:bottom-6 ${open ? "pointer-events-none opacity-0" : ""}`}
       >
-        <div className="rounded-full border border-mist/10 bg-void/60 p-1.5 [--nav-font:13px] [--nav-gap:2px] [--nav-x:12px] [--nav-y:8px] md:[--nav-font:15px] md:[--nav-gap:6px] md:[--nav-x:20px] md:[--nav-y:10px] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur-xl">
-          <GooeyNav items={SECTIONS} activeIndex={active} onChange={pick} {...GOOEY} />
+        <div className="rounded-full border border-mist/10 bg-void/60 p-1.5 [--nav-font:13px] [--nav-gap:2px] [--nav-x:8px] [--nav-y:8px] md:[--nav-font:15px] md:[--nav-gap:6px] md:[--nav-x:20px] md:[--nav-y:10px] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur-xl">
+          <GooeyNav items={page === "home" ? HOME_LINKS : PAGE_LINKS} activeIndex={active} onChange={pick} {...GOOEY} />
         </div>
       </nav>
     </>
