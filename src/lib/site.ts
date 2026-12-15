@@ -19,6 +19,17 @@ export const NAV_LINKS = [
   { label: "Login", href: "/login" },
 ];
 
+export const USER_LINKS = [
+  { label: "All games", href: "/home" },
+  { label: "My library", href: "/home/library" },
+];
+
+export const USER_SHORTCUTS = [
+  { label: "Playing", href: "/home/library?status=Playing" },
+  { label: "Backlog", href: "/home/library?status=Backlog" },
+  { label: "Wishlist", href: "/home/library?status=Wishlist" },
+];
+
 export const BUTTON = {
   primary:
     "gradient-3 rounded-full border-2 border-transparent px-7 py-3 text-[15px] font-semibold text-mist shadow-[0_12px_30px_-12px_rgb(0_51_255/0.8)] transition-[filter,transform] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lilac",

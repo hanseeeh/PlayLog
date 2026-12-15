@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FooterShelf } from "@/components/home/previews";
-import { BUTTON, CREATOR_URL, ISSUES_URL, NAV_LINKS, REPO_URL } from "@/lib/site";
+import { BUTTON, CREATOR_URL, ISSUES_URL, NAV_LINKS, REPO_URL, USER_LINKS, USER_SHORTCUTS } from "@/lib/site";
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -54,22 +54,36 @@ const CHANNELS = [
   },
 ];
 
-export function SiteFooter() {
+const GUEST = {
+  home: "/",
+  links: NAV_LINKS,
+  heading: ["Start your game shelf", "right now"],
+  action: { label: "Start your shelf", href: "/login?new" },
+};
+const USER = {
+  home: "/home",
+  links: [...USER_LINKS, ...USER_SHORTCUTS],
+  heading: ["Keep your shelf", "up to date"],
+  action: { label: "Open my library", href: "/home/library" },
+};
+
+export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
+  const { home, links, heading, action } = signedIn ? USER : GUEST;
   return (
     <footer className="relative overflow-hidden pt-16 md:pt-24">
       <div className="mx-auto grid max-w-[1920px] gap-14 px-5 md:px-10 lg:grid-cols-[1fr_1.15fr_1.2fr] xl:grid-cols-[1fr_1fr_1.6fr] lg:items-end lg:gap-10">
         <div>
-          <Link href="/" className="flex items-center gap-3">
+          <Link href={home} className="flex items-center gap-3">
             <Image src="/logo.png" alt="" width={64} height={64} className="h-14 w-14" />
             <span className="wordmark text-[26px] uppercase tracking-[-0.03em]">PlayLog</span>
           </Link>
           <nav aria-label="Footer" className="mt-8">
             <ul className="space-y-3 text-[17px] text-mist/75">
-              {NAV_LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="transition-colors hover:text-mist">
+                  <Link href={link.href} className="transition-colors hover:text-mist">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -112,12 +126,15 @@ export function SiteFooter() {
           <FooterShelf />
           <div className="mt-2 h-2 rounded-[2px] bg-lilac" />
           <h2 className="wordmark mt-8 whitespace-nowrap text-[clamp(1rem,5vw,2.75rem)] uppercase leading-[0.98] tracking-[-0.03em] lg:text-[1.75vw] xl:text-[min(2.15vw,2.6rem)]">
-            <span className="block">Start your game shelf</span>
-            <span className="block">right now</span>
+            {heading.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </h2>
           <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/login?new" className={BUTTON.primary}>
-              Start your shelf
+            <Link href={action.href} className={BUTTON.primary}>
+              {action.label}
             </Link>
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON.outline}>
               Star on GitHub

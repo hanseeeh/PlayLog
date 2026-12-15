@@ -5,6 +5,7 @@ import { BackdropShapes } from "@/components/home/backdrop-shapes";
 import { SiteFooter } from "@/components/home/site-footer";
 import { SpineLoader } from "@/components/library/loading";
 import { Library, LibraryView } from "@/components/library/library-view";
+import { RawgCredit } from "@/components/library/rawg-credit";
 import { SiteNav } from "@/components/nav/site-nav";
 import { getLibraryDefaults, loadWithRetry } from "@/lib/catalog";
 
@@ -43,17 +44,7 @@ export default function LibraryPage() {
           >
             <LibraryContent />
           </Suspense>
-          <p className="mt-14 text-[14px] text-mist/60">
-            Game data and images from{" "}
-            <a
-              href="https://rawg.io"
-              target="_blank"
-              rel="noopener"
-              className="font-semibold text-mist underline underline-offset-4 hover:text-lilac"
-            >
-              RAWG
-            </a>
-          </p>
+          <RawgCredit />
         </div>
         <SiteFooter />
       </div>
