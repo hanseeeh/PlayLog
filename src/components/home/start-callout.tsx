@@ -57,7 +57,7 @@ function CalloutShelf({ games = [] }: { games?: Game[] }) {
       <Tier>
         {boxes.slice(3)}
         <Link
-          href="/login"
+          href="/login?new"
           className="group grid aspect-[2/3] place-items-center rounded-t-[6px] border-2 border-b-0 border-dashed border-mist/80 bg-void/30 p-2 text-center transition-colors hover:bg-void/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
         >
           <span className="text-[14px] font-semibold leading-[1.3] sm:text-[15px]">
@@ -102,7 +102,7 @@ export function StartCallout() {
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Link
-                  href="/login"
+                  href="/login?new"
                   className="rounded-full border-2 border-transparent bg-mist px-7 py-3 text-[15px] font-semibold text-void transition-colors hover:bg-void hover:text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mist"
                 >
                   Start using PlayLog

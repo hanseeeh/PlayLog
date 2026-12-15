@@ -74,7 +74,7 @@ export default function HomePage() {
             <Link href="#about" className={BUTTON.outline}>
               See how it works
             </Link>
-            <Link href="/login" className={BUTTON.primary}>
+            <Link href="/login?new" className={BUTTON.primary}>
               Start your shelf
             </Link>
           </div>

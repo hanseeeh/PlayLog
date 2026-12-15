@@ -116,7 +116,7 @@ export function SiteFooter() {
             <span className="block">right now</span>
           </h2>
           <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
-            <Link href="/login" className={BUTTON.primary}>
+            <Link href="/login?new" className={BUTTON.primary}>
               Start your shelf
             </Link>
             <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={BUTTON.outline}>
