@@ -48,7 +48,7 @@ const SORT_OPTIONS: { value: Sort; label: string }[] = [
 ];
 const LIBRARY_SORTS: Record<string, (a: LibraryEntry, b: LibraryEntry) => number> = {
   "Recently added": (a, b) => b.addedAt - a.addedAt,
-  "Best rated": (a, b) => (b.rating ?? 0) - (a.rating ?? 0),
+  "Best rated": (a, b) => (b.log?.rating ?? 0) - (a.log?.rating ?? 0) || (b.rating ?? 0) - (a.rating ?? 0),
   Newest: (a, b) => (b.released ?? "").localeCompare(a.released ?? ""),
   "Name A to Z": (a, b) => a.title.localeCompare(b.title),
 };
