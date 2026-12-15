@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { STATUSES } from "@/lib/games";
-import { respondToUser } from "@/lib/library-api";
-import { addToLibrary, readLibrary } from "@/lib/library-store";
+import { respondToUser } from "@/server/library-api";
+import { addToLibrary, readLibrary } from "@/server/library-store";
 
 const entriesSchema = z
   .array(

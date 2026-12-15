@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { STATUSES } from "@/lib/games";
-import { respondToUser } from "@/lib/library-api";
-import { removeFromLibrary, updateStatus } from "@/lib/library-store";
+import { respondToUser } from "@/server/library-api";
+import { removeFromLibrary, updateStatus } from "@/server/library-store";
 
 const idSchema = z.coerce.number().int().positive();
 const bodySchema = z.object({ status: z.enum(STATUSES) });
