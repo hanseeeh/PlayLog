@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroParticles, PageGlow } from "@/components/backgrounds/hero-effects";
 import { EntryPreview, LogPreview, Reveal, ShelfPreview, SortPreview } from "@/components/home/previews";
 import { BackdropShapes } from "@/components/home/backdrop-shapes";
+import { LibraryShowcase } from "@/components/home/library-showcase";
 import { SiteFooter } from "@/components/home/site-footer";
 import { SiteNav } from "@/components/nav/site-nav";
 import { BUTTON, ISSUES_URL, REPO_URL } from "@/lib/site";
@@ -201,6 +202,8 @@ export default function HomePage() {
             </div>
           ))}
         </section>
+
+        <LibraryShowcase />
 
         <section id="support" className="relative scroll-mt-24">
           <div
