@@ -23,6 +23,10 @@ export function UserNav({ name }: { name: string }) {
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-linear-to-b from-void from-60% to-transparent"
+      />
       <BurgerMenu
         home="/home"
         open={open}
