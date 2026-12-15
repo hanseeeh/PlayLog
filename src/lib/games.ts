@@ -47,3 +47,9 @@ export type GameQuery = {
   sort?: Sort;
   page: number;
 };
+
+export const STATUSES = ["Playing", "Completed", "Backlog", "Dropped", "Wishlist"] as const;
+
+export type Status = (typeof STATUSES)[number];
+
+export type LibraryEntry = Game & { status: Status; addedAt: number };

@@ -1,12 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from "react";
-import type { Game } from "@/lib/games";
-
-export const STATUSES = ["Playing", "Completed", "Backlog", "Dropped", "Wishlist"] as const;
-
-export type Status = (typeof STATUSES)[number];
-export type LibraryEntry = Game & { status: Status; addedAt: number };
+import type { Game, LibraryEntry, Status } from "@/lib/games";
 
 const STORAGE_KEY = "playlog-library";
 const EMPTY: LibraryEntry[] = [];
@@ -15,7 +10,7 @@ const listeners = new Set<() => void>();
 let cachedRaw: string | null = null;
 let cachedEntries = EMPTY;
 
-function getSnapshot() {
+export function getLocalLibrary() {
   const raw = localStorage.getItem(STORAGE_KEY);
   if (raw === cachedRaw) return cachedEntries;
   cachedRaw = raw;
@@ -37,25 +32,25 @@ function subscribe(listener: () => void) {
   };
 }
 
-function save(entries: LibraryEntry[]) {
+export function saveLocalLibrary(entries: LibraryEntry[]) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
   listeners.forEach((listener) => listener());
 }
 
 export function addGame(game: Game) {
-  const entries = getSnapshot();
+  const entries = getLocalLibrary();
   if (entries.some((entry) => entry.id === game.id)) return;
-  save([{ ...game, status: "Backlog", addedAt: Date.now() }, ...entries]);
+  saveLocalLibrary([{ ...game, cover: undefined, status: "Backlog", addedAt: Date.now() }, ...entries]);
 }
 
 export function setStatus(id: number, status: Status) {
-  save(getSnapshot().map((entry) => (entry.id === id ? { ...entry, status } : entry)));
+  saveLocalLibrary(getLocalLibrary().map((entry) => (entry.id === id ? { ...entry, status } : entry)));
 }
 
 export function removeGame(id: number) {
-  save(getSnapshot().filter((entry) => entry.id !== id));
+  saveLocalLibrary(getLocalLibrary().filter((entry) => entry.id !== id));
 }
 
-export function useLibrary() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
+export function useLocalLibrary() {
+  return useSyncExternalStore(subscribe, getLocalLibrary, () => EMPTY);
 }

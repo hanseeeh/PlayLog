@@ -5,11 +5,21 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ShelfSkeletons, SpineLoader } from "@/components/library/loading";
+import { useLibrary } from "@/components/library/library-provider";
 import { Pagination } from "@/components/library/pagination";
 import { Select } from "@/components/library/select";
 import { COVER_BOX, ONE_ROW, ShelfItem, ShelfRows } from "@/components/library/shelf";
-import { PAGE_SIZE, type Game, type GamePage, type LibraryDefaults, type Sort, type Tag } from "@/lib/games";
-import { addGame, removeGame, setStatus, STATUSES, useLibrary, type LibraryEntry, type Status } from "@/lib/library";
+import {
+  PAGE_SIZE,
+  STATUSES,
+  type Game,
+  type GamePage,
+  type LibraryDefaults,
+  type LibraryEntry,
+  type Sort,
+  type Status,
+  type Tag,
+} from "@/lib/games";
 import { BUTTON } from "@/lib/site";
 
 const FIELD =
@@ -117,8 +127,9 @@ function ShelfGame({ game, className, children }: { game: Game; className?: stri
 }
 
 function OwnedGame({ entry, className }: { entry: LibraryEntry; className?: string }) {
+  const { setStatus, remove } = useLibrary();
   return (
-    <ShelfGame game={{ ...entry, cover: undefined }} className={className}>
+    <ShelfGame game={entry} className={className}>
       <Select
         label={`Status for ${entry.title}`}
         value={entry.status}
@@ -128,7 +139,7 @@ function OwnedGame({ entry, className }: { entry: LibraryEntry; className?: stri
       <button
         type="button"
         aria-label={`Remove ${entry.title}`}
-        onClick={() => removeGame(entry.id)}
+        onClick={() => remove(entry.id)}
         className="mt-1.5 h-11 w-full rounded-full px-4 text-[15px] font-semibold text-mist/70 transition-colors hover:bg-mist/10 hover:text-mist"
       >
         Remove
@@ -137,9 +148,17 @@ function OwnedGame({ entry, className }: { entry: LibraryEntry; className?: stri
   );
 }
 
-function MyGames({ defaults, onFind }: { defaults: LibraryDefaults | null; onFind: () => void }) {
-  const entries = useLibrary();
-  const [status, setStatusFilter] = useState<Status | "">("");
+export function MyGames({
+  defaults,
+  initialStatus = "",
+  findGames,
+}: {
+  defaults: LibraryDefaults | null;
+  initialStatus?: Status | "";
+  findGames: ReactNode;
+}) {
+  const { entries } = useLibrary();
+  const [status, setStatusFilter] = useState<Status | "">(initialStatus);
   const [platform, setPlatform] = useState("");
   const [sort, setSort] = useState("Recently added");
   const [page, setPage] = useState(1);
@@ -150,9 +169,7 @@ function MyGames({ defaults, onFind }: { defaults: LibraryDefaults | null; onFin
       <div className="mt-8 rounded-[28px] bg-mist/[0.05] px-6 py-16 text-center">
         <h2 className="text-[24px] font-bold">Your library is empty</h2>
         <p className="mt-3 text-[16px] text-mist/70">Search for a game you own and add it here.</p>
-        <button type="button" onClick={onFind} className={`${BUTTON.primary} mt-7`}>
-          Find games
-        </button>
+        <div className="mt-7 flex justify-center">{findGames}</div>
       </div>
     );
   }
@@ -259,14 +276,13 @@ function MyGames({ defaults, onFind }: { defaults: LibraryDefaults | null; onFin
 }
 
 function FoundGame({ game, owned, className }: { game: Game; owned: boolean; className?: string }) {
+  const { add } = useLibrary();
   return (
     <ShelfGame game={game} className={className}>
       <button
         type="button"
         disabled={owned}
-        onClick={() => {
-          addGame(game);
-        }}
+        onClick={() => add(game)}
         className="h-11 w-full rounded-full bg-mist text-[15px] font-semibold text-void transition-colors hover:bg-lilac disabled:bg-mist/10 disabled:text-mist/60"
       >
         {owned ? "In your library" : "Add to library"}
@@ -290,7 +306,7 @@ function favoriteGenre(entries: LibraryEntry[]) {
 }
 
 function Recommended({ defaults }: { defaults: LibraryDefaults | null }) {
-  const entries = useLibrary();
+  const { entries } = useLibrary();
   const favorite = favoriteGenre(entries);
   const slug = favorite?.slug;
   const [fetched, setFetched] = useState<{ slug: string; games: Game[] } | null>(null);
@@ -334,8 +350,8 @@ type Result = { url: string; data?: GamePage; error?: string };
 
 const DEFAULT_URL = "/api/games?page=1&sort=newest";
 
-function FindGames({ initial, defaults }: { initial: InitialQuery; defaults: LibraryDefaults | null }) {
-  const entries = useLibrary();
+export function FindGames({ initial, defaults }: { initial: InitialQuery; defaults: LibraryDefaults | null }) {
+  const { entries } = useLibrary();
   const topRef = useRef<HTMLDivElement>(null);
   const [filters, setFilters] = useState<Filters>({
     search: initial.search ?? "",
@@ -477,7 +493,14 @@ export function Library({ initial = {}, defaults }: { initial?: InitialQuery; de
       {finding ? (
         <FindGames initial={initial} defaults={defaults} />
       ) : (
-        <MyGames defaults={defaults} onFind={() => setFinding(true)} />
+        <MyGames
+          defaults={defaults}
+          findGames={
+            <button type="button" onClick={() => setFinding(true)} className={BUTTON.primary}>
+              Find games
+            </button>
+          }
+        />
       )}
     </>
   );
