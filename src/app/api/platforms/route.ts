@@ -1,4 +1,4 @@
-import { getPlatforms, respond } from "@/lib/rawg";
+import { getPlatforms, respond } from "@/lib/catalog";
 
 export function GET() {
   return respond(getPlatforms);

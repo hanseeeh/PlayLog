@@ -4,7 +4,7 @@ import { Suspense, type ReactNode } from "react";
 import { Reveal } from "@/components/home/previews";
 import { COVER_BOX } from "@/components/library/shelf";
 import type { Game } from "@/lib/games";
-import { loadWithRetry, searchGames, withCovers } from "@/lib/rawg";
+import { loadWithRetry, searchGames, withCovers } from "@/lib/catalog";
 
 const SHOWN_GAMES = 5;
 const CANDIDATES = [7, 17] as const;

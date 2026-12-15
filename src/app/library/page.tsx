@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/home/site-footer";
 import { SpineLoader } from "@/components/library/loading";
 import { Library, LibraryView } from "@/components/library/library-view";
 import { SiteNav } from "@/components/nav/site-nav";
-import { getLibraryDefaults, loadWithRetry } from "@/lib/rawg";
+import { getLibraryDefaults, loadWithRetry } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "All games",

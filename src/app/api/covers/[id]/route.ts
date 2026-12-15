@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
-import { getCover, respond } from "@/lib/rawg";
+import { getCover, respond } from "@/lib/catalog";
 
 const querySchema = z.object({
   id: z.coerce.number().int().positive(),

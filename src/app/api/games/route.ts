@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { z } from "zod";
 import { MAX_PAGES, SORTS } from "@/lib/games";
-import { respond, searchGames } from "@/lib/rawg";
+import { respond, searchGames } from "@/lib/catalog";
 
 const querySchema = z.object({
   search: z.string().trim().max(100).optional(),

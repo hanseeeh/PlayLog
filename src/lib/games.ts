@@ -3,6 +3,11 @@ export const MAX_PAGES = 400;
 
 export const SORTS = ["newest", "popular", "rated", "recommended"] as const;
 
+export const NEW_RELEASE_DAYS = 180;
+export const TOP_METACRITIC = 80;
+
+export const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
+
 export type Sort = (typeof SORTS)[number];
 
 export type Tag = { id: number; name: string; slug: string };
@@ -19,12 +24,16 @@ export type Game = {
   genres: Tag[];
 };
 
-export type GameDetail = Game & {
+export type GameExtras = {
   description: string;
   website: string | null;
   developers: string[];
   publishers: string[];
 };
+
+export type GameDetail = Game & GameExtras;
+
+export type SourceGame = Omit<Game, "cover"> & { added: number; metacritic: number | null };
 
 export type GamePage = { total: number; page: number; totalPages: number; games: Game[] };
 

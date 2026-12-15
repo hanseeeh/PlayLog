@@ -1,4 +1,5 @@
-import { boolean, index, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, pgTable, real, text, timestamp } from "drizzle-orm/pg-core";
+import type { GameExtras, Tag } from "@/lib/games";
 
 const moment = (name: string) => timestamp(name, { withTimezone: true });
 const createdAt = () => moment("created_at").notNull().defaultNow();
@@ -70,3 +71,42 @@ export const verification = pgTable(
   },
   (table) => [index("verification_identifier_idx").on(table.identifier)],
 ).enableRLS();
+
+export const game = pgTable(
+  "game",
+  {
+    id: integer("id").primaryKey(),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    image: text("image"),
+    released: text("released"),
+    rating: real("rating"),
+    metacritic: integer("metacritic"),
+    added: integer("added").notNull().default(0),
+    platforms: jsonb("platforms").$type<Tag[]>().notNull(),
+    genres: jsonb("genres").$type<Tag[]>().notNull(),
+    cover: text("cover"),
+    coverCheckedAt: moment("cover_checked_at"),
+    extras: jsonb("extras").$type<GameExtras>(),
+    extrasFetchedAt: moment("extras_fetched_at"),
+    updatedAt: updatedAt(),
+  },
+  (table) => [index("game_slug_idx").on(table.slug), index("game_added_idx").on(table.added)],
+).enableRLS();
+
+export const gameList = pgTable(
+  "game_list",
+  {
+    key: text("key").primaryKey(),
+    total: integer("total").notNull(),
+    gameIds: jsonb("game_ids").$type<number[]>().notNull(),
+    fetchedAt: moment("fetched_at").notNull(),
+  },
+  (table) => [index("game_list_fetched_at_idx").on(table.fetchedAt)],
+).enableRLS();
+
+export const tagList = pgTable("tag_list", {
+  kind: text("kind").primaryKey(),
+  tags: jsonb("tags").$type<Tag[]>().notNull(),
+  fetchedAt: moment("fetched_at").notNull(),
+}).enableRLS();
