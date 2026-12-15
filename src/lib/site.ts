@@ -22,6 +22,8 @@ export const NAV_LINKS = [
 export const USER_LINKS = [
   { label: "All games", href: "/home" },
   { label: "My library", href: "/home/library" },
+  { label: "Stats", href: "/home/stats" },
+  { label: "Account", href: "/home/account" },
 ];
 
 export const USER_SHORTCUTS = [

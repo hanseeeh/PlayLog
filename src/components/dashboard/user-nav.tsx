@@ -7,7 +7,7 @@ import GooeyNav from "@/components/shared/nav/gooey-nav";
 import { GOOEY, NAV_PILL } from "@/components/shared/nav/gooey-theme";
 import { authClient } from "@/lib/auth-client";
 import { openPage } from "@/lib/open-page";
-import { USER_LINKS, USER_SHORTCUTS } from "@/lib/site";
+import { USER_LINKS } from "@/lib/site";
 
 export function UserNav({ name }: { name: string }) {
   const pathname = usePathname();
@@ -32,7 +32,7 @@ export function UserNav({ name }: { name: string }) {
         open={open}
         onToggle={setOpen}
         note={`Logged in as ${name}`}
-        items={[...USER_LINKS, ...USER_SHORTCUTS, { label: "Log out", onSelect: logOut }]}
+        items={[...USER_LINKS, { label: "Log out", onSelect: logOut }]}
       />
       {failed && (
         <p
@@ -47,7 +47,14 @@ export function UserNav({ name }: { name: string }) {
         className={`fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 transition-opacity duration-300 md:bottom-6 ${open ? "pointer-events-none opacity-0" : ""}`}
       >
         <div className={NAV_PILL}>
-          <GooeyNav items={USER_LINKS} activeIndex={pathname === "/home/library" ? 1 : 0} {...GOOEY} />
+          <GooeyNav
+            items={USER_LINKS}
+            activeIndex={Math.max(
+              0,
+              USER_LINKS.findIndex(({ href }) => href === pathname),
+            )}
+            {...GOOEY}
+          />
         </div>
       </nav>
     </>
