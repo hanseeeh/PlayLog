@@ -111,8 +111,8 @@ export function SiteFooter() {
         <div className="lg:text-right">
           <FooterShelf />
           <div className="mt-2 h-2 rounded-[2px] bg-lilac" />
-          <h2 className="wordmark mt-8 text-[clamp(1.9rem,3.4vw,2.75rem)] uppercase leading-[0.95] tracking-[-0.03em]">
-            Start your shelf now.
+          <h2 className="wordmark mt-8 text-balance text-[clamp(1.9rem,3.4vw,2.75rem)] uppercase leading-[0.95] tracking-[-0.03em]">
+            Start your shelf now<span className="ml-[0.08em]">.</span>
           </h2>
           <div className="mt-6 flex flex-wrap gap-3 lg:justify-end">
             <Link href="/login" className={BUTTON.primary}>
