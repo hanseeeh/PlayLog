@@ -165,9 +165,9 @@ export function SiteFooter({ signedIn = false }: { signedIn?: boolean }) {
           </text>
         </svg>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[85%] bg-gradient-to-t from-void via-void/70 to-transparent" />
-        <div className="drift-a pointer-events-none absolute bottom-[8%] left-[4%] h-[45%] w-[42%] rounded-full bg-mist/10 blur-3xl" />
-        <div className="drift-b pointer-events-none absolute bottom-[18%] right-[6%] h-[40%] w-[38%] rounded-full bg-lilac/15 blur-3xl" />
-        <div className="drift-b pointer-events-none absolute bottom-0 left-[30%] h-[35%] w-[40%] rounded-full bg-mist/[0.07] blur-2xl" />
+        <div className="pointer-events-none absolute bottom-[8%] left-[4%] h-[45%] w-[42%] rounded-full bg-mist/10 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-[18%] right-[6%] h-[40%] w-[38%] rounded-full bg-lilac/15 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-[30%] h-[35%] w-[40%] rounded-full bg-mist/[0.07] blur-2xl" />
       </div>
     </footer>
   );

@@ -318,6 +318,7 @@ void main() {
   }
 }`;
 
+const FRAME_MS = 1000 / 60 - 2;
 const QUALITY: Record<Quality, { sim: number; dye: number }> = {
   low: { sim: 96, dye: 384 },
   medium: { sim: 128, dye: 576 },
@@ -913,6 +914,10 @@ const GlowCursor = ({
         applyResize();
       }
       if (!alive || !visible || document.hidden) return;
+      if (last && now - last < FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? Math.min(1 / 30, (now - last) / 1000) : 1 / 60;
       last = now;

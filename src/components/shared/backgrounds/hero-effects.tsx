@@ -62,8 +62,8 @@ export function PageGlow() {
         intensity={1.4}
         trailWidth={2.5}
         linger={1.2}
-        quality="medium"
-        maxDevicePixelRatio={1}
+        quality="low"
+        maxDevicePixelRatio={0.5}
       />
     </div>
   );
