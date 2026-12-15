@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SpineLoader } from "@/components/shared/library/loading";
-import { MyShelf } from "@/components/dashboard/my-shelf";
+import { MyShelf } from "@/components/dashboard/shelf/my-shelf";
 import { AllGames } from "@/components/dashboard/user-views";
 import { getLibraryDefaults, loadWithRetry } from "@/server/catalog";
 
