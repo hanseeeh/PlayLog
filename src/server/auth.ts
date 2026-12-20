@@ -11,6 +11,7 @@ export const auth = betterAuth({
   appName: "PlayLog",
   database: drizzleAdapter(db, { provider: "pg", schema }),
   emailAndPassword: { enabled: true, minPasswordLength: PASSWORD_MIN, maxPasswordLength: PASSWORD_MAX },
+  trustedOrigins: process.env.NODE_ENV === "development" ? ["http://localhost:*"] : [],
   user: { deleteUser: { enabled: true } },
   socialProviders: {
     ...(GOOGLE_CLIENT_ID &&
