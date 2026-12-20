@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { FindGames, MyGames } from "@/components/shared/library/library-view";
+import { FindGames } from "@/components/shared/library/find-games";
+import { MyGames } from "@/components/shared/library/my-games";
 import { STATUSES, type LibraryDefaults } from "@/lib/games";
 import { BUTTON } from "@/lib/site";
 

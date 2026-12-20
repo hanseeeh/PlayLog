@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useLibrary } from "@/components/shared/library/library-provider";
-import { FoundGame } from "@/components/shared/library/library-view";
+import { FoundGame } from "@/components/shared/library/shelf-game";
 import { ONE_ROW, ShelfRows } from "@/components/shared/library/shelf";
 import type { Game } from "@/lib/games";
 
